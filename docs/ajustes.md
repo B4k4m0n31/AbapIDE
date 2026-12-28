@@ -8,4 +8,6 @@ El engranaje de abajo a la izquierda (`Ctrl+,`) reúne el idioma (español o ing
 
 ![Sistemas agrupados por cliente, con sus datos de conexión](img/clientes-sistemas.png)
 
+**Sistema de demostración.** Se pone o se quita en *Ajustes → General*. Al quitarlo se cierran sus pestañas y, si hay cambios sin guardar, pregunta antes.
+
 **Pestañas al arrancar.** Vuelven los objetos abiertos, con el cursor donde estaba, y también las tablas, órdenes, servicios OData, aplicaciones y ficheros de proyectos. Si la contraseña del sistema está recordada, se conecta solo; si no, vuelven al conectar. No se reabren las transacciones, las consolas SQL, las conversaciones con Claude ni el sistema de ejemplo, y **lo que no se guardó no se conserva**. Se quita en *Ajustes → General*.

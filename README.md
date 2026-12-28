@@ -11,7 +11,7 @@ Las imágenes de la documentación son del sistema de demostración que trae el 
 ## Empezar en dos minutos
 
 1. Descarga el `.exe` de la [última versión](https://github.com/B4k4m0n31/AbapIDE/releases/latest) y ábrelo. No se instala nada más y se actualiza solo.
-2. Elige «Probar con datos de ejemplo» para verlo sin SAP, o «Añadir sistema SAP» para conectar el tuyo con contraseña, SSO o SAP BTP.
+2. Elige «Probar con datos de ejemplo» para verlo sin SAP, si has incluido el sistema de demostración, o «Añadir sistema SAP» para conectar el tuyo con contraseña, SSO o SAP BTP.
 
 Los detalles, en [Empezar](docs/empezar.md).
 

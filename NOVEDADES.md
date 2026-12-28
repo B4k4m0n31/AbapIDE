@@ -2,6 +2,13 @@
 
 Qué cambia en cada versión, explicado para quien usa ABAP IDE sin conocer el código.
 
+## 0.1.6 (2026-12-28)
+
+**Cambios**
+
+- El sistema de demostración, el SAP simulado para probar el programa, ahora es opcional. Al abrir ABAP IDE por primera vez pregunta si lo quieres, y se puede poner o quitar en *Ajustes → General*. Quien ya usaba el programa lo conserva hasta que lo quite.
+- En inglés, la opción «(ninguno)» de algunos desplegables de Fiori salía sin traducir.
+
 ## 0.1.5 (2026-12-28)
 
 **Cambios**

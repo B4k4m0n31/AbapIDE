@@ -8,6 +8,31 @@
 - **Crear OData desde una vista CDS:** crea la definición y el enlace de servicio, los activa y los publica, en V2 o V4.
 - **Probador:** al abrir un enlace de servicio puedes publicarlo o retirarlo, lanzar GET, POST, PATCH, PUT y DELETE (gestiona el token CSRF y propone el cuerpo a partir de `$metadata`) y abrir la vista previa de Fiori Elements.
 
+## Mapa del objeto
+
+![Mapa de un objeto RAP: tablas, vistas, proyección, servicio y enlace, con avisos](img/mapa-rap.png)
+
+Una aplicación RAP se reparte en muchos objetos. «Mapa del objeto RAP» los dibuja juntos, de los datos al enlace del servicio, con las líneas que los unen. Se pide desde cualquiera de sus piezas (vista, comportamiento, clase, extensión de metadatos, control de acceso, definición o enlace de servicio): en la paleta, con el botón derecho en el código o en la vista «RAP y OData».
+
+- **Pulsa una pieza para abrirla.** La que lleva una marca azul es desde la que has pedido el mapa.
+- De cada vista cuelgan su comportamiento, sus clases, su control de acceso y su pantalla. Las entidades hijas salen debajo, unidas con una línea de puntos.
+- **«Actualizar»** vuelve a leerlo. Enseña lo que está guardado en SAP, no los cambios sin guardar.
+
+Avisa de lo que falta o está a medias:
+
+| Aviso | Qué significa |
+|---|---|
+| Sin activar | Tienes cambios guardados que aún no están activos |
+| Faltan métodos | La clase no tiene todos los que pide el comportamiento. Se crean con la orden del apartado siguiente |
+| No existe | El comportamiento nombra una clase que no está en el sistema |
+| Pide control de acceso y no lo tiene | La vista lleva `#CHECK` o `#MANDATORY` y no se ha encontrado su control de acceso |
+| No está en el comportamiento | La entidad hija no aparece en la definición |
+| Sin comportamiento | La proyección solo permite consultar |
+| Sin campos de pantalla | Ni la vista ni una extensión de metadatos dicen qué campos se ven |
+| Ningún servicio la ofrece, no se encuentra su enlace, sin publicar | Lo que falta para poder usarla desde fuera |
+
+Un aviso no siempre es un error: una proyección puede ser solo de consulta a propósito. Si algo no se puede leer, por ejemplo por permisos, el mapa lo dice arriba y sale incompleto.
+
 ## Métodos de un comportamiento
 
 ![Métodos que declara un comportamiento y que su clase aún no tiene](img/metodos-rap.png)
@@ -32,7 +57,15 @@ Entran las acciones, funciones, validaciones, determinaciones, permisos por regi
 - **Validación:** comprueba los datos al guardar. Eliges si se ejecuta al crear, al modificar, al borrar o al cambiar unos campos.
 - **Determinación:** calcula datos sola, en cuanto cambian otros o al guardar.
 
-Si el comportamiento usa borradores, puede ejecutarse también al prepararlos. **La definición y la clase quedan sin guardar.** Guarda y activa primero la definición. Para que una acción llegue al servicio, añade además `use action` en el comportamiento de la proyección.
+Si el comportamiento usa borradores, puede ejecutarse también al prepararlos. **La definición y la clase quedan sin guardar.** Guarda y activa primero la definición.
+
+Una acción nueva puede llegar también a la aplicación en el mismo paso. El asistente busca las proyecciones de la entidad y propone:
+
+- **Llevarla a la proyección:** añade su `use action` en el comportamiento de la proyección. Si hay varias, eliges en cuáles.
+- **Poner su botón:** lo añade en la tabla y en la ficha del registro, o solo en la tabla si la acción es general. Se escribe en la extensión de metadatos o, si no la hay, en la propia vista cuando ya tiene lista de campos.
+- **Texto del botón:** si lo dejas vacío, se saca del nombre: `validarFecha` da «Validar fecha».
+
+En ese caso, guarda y activa en este orden: comportamiento, clase, comportamiento de la proyección y botón. Hasta que actives el primero, la proyección marca la acción como desconocida. Las acciones internas no se llevan, porque solo se llaman desde el código.
 
 ## Control de acceso de una vista CDS
 

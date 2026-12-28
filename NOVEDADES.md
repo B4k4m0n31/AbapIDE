@@ -1,5 +1,12 @@
 # Novedades
 
+## 0.1.12
+
+**Novedades**
+
+- Mapa del objeto RAP: un dibujo con las tablas, vistas, comportamientos, clases, pantallas y servicios de una aplicación. Al pulsar una pieza se abre, y avisa de lo que falta: métodos sin crear, vistas sin control de acceso, objetos sin activar o servicios sin publicar.
+- Al añadir una acción a un comportamiento RAP, el asistente puede llevarla también a la proyección y poner su botón en la tabla y en la ficha de la aplicación.
+
 ## 0.1.11
 
 **Novedades**

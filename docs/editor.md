@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-El explorador muestra los paquetes y sus objetos; los objetos se abren en pestañas, como en VSCode. El código se comprueba y se completa contra SAP mientras escribes. Se pueden crear clases, interfaces, programas, includes, grupos y módulos de función, tablas, dominios, elementos de datos, clases de mensajes, vistas CDS, extensiones de metadatos, comportamientos RAP y definiciones de servicio.
+El explorador muestra los paquetes y sus objetos; los objetos se abren en pestañas, como en VSCode. El código se comprueba y se completa contra SAP mientras escribes. Se pueden crear clases, interfaces, programas, includes, grupos y módulos de función, tablas, dominios, elementos de datos, clases de mensajes, vistas CDS, controles de acceso CDS, extensiones de metadatos, comportamientos RAP y definiciones de servicio.
 
 ## Órdenes y atajos
 
@@ -63,6 +63,14 @@ En los dos casos los cambios los calcula SAP, y funciona así:
 4. Los objetos quedan guardados sin activar. El botón de esa página los activa todos juntos.
 
 **No se deshace con `Ctrl+Z`**, porque ya está guardado en SAP: para volver atrás, renómbralo otra vez. En los sistemas productivos no se puede aplicar.
+
+## Anotaciones CDS
+
+![Valores posibles de una anotación mientras se escribe](img/anotaciones.png)
+
+Al escribir `@` en una vista CDS, una extensión de metadatos, un control de acceso o una definición de servicio, se proponen las anotaciones, sus partes y los valores que admite cada una. También dentro de llaves y corchetes, como en `@UI.lineItem: [{ … }]`. Las que no corresponden a ese sitio (la cabecera o un campo) salen al final. Con el ratón encima se ve el tipo, los valores, el valor por defecto y, en las más usadas, para qué sirve.
+
+La lista es la que publica cada sistema SAP, así que coincide con su versión. Si el sistema no la ofrece, o si no estás conectado, se usa una lista propia con las más habituales.
 
 ## Historial de versiones
 

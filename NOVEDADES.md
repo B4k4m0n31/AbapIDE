@@ -1,6 +1,15 @@
 # Novedades
 
-## 0.1.10 (2026-12-28)
+## 0.1.11
+
+**Novedades**
+
+- Asistente para añadir una acción, una validación o una determinación a un comportamiento RAP: la escribe en la definición y crea su método en la clase. Lo deja sin guardar para revisarlo.
+- Comportamientos RAP: crea en la clase los métodos que la definición declara y aún no están (acciones, validaciones, determinaciones, autorizaciones…), con sus parámetros. Si la clase no existe, la crea. Está en la paleta y en el botón derecho.
+- Anotaciones CDS: al escribir `@` se proponen las anotaciones que conoce tu sistema, sus partes y los valores que admite cada una. Al pasar el ratón se explica qué hace.
+- Control de acceso CDS: un asistente crea la regla que limita qué filas de una vista ve cada usuario, según sus autorizaciones, su nombre de usuario o las condiciones de otra vista. Los controles de acceso salen también en la vista «RAP y OData», en la búsqueda y al crear un objeto.
+
+## 0.1.10
 
 **Novedades**
 
@@ -11,7 +20,7 @@
 
 - Después de cerrar una comparación de versiones o un plan de Claude Code, el botón derecho podía dejar de abrir el menú del editor.
 
-## 0.1.9 (2026-12-28)
+## 0.1.9
 
 **Novedades**
 
@@ -25,7 +34,7 @@
 
 - Al abrir un objeto en una línea concreta desde una página, como los ajustes o una orden, el editor a veces se quedaba al principio del código.
 
-## 0.1.8 (2026-12-28)
+## 0.1.8
 
 **Novedades**
 
@@ -40,7 +49,7 @@
 
 - Al cambiar el tamaño de letra o el tema en los ajustes, la página se recargaba y el campo perdía la selección.
 
-## 0.1.7 (2026-12-28)
+## 0.1.7
 
 **Novedades**
 
@@ -50,20 +59,20 @@
 
 - En los sistemas productivos ahora solo se puede consultar: no deja guardar, activar, crear, ejecutar clases ni tests, transportar, publicar ni desplegar. Tampoco puede hacerlo Claude Code. Antes de abrir una transacción o activar el depurador, avisa. Si SAP dice que un sistema que ya tenías es productivo, esto se le aplica al conectar.
 
-## 0.1.6 (2026-12-28)
+## 0.1.6
 
 **Cambios**
 
 - El sistema de demostración, el SAP simulado para probar el programa, ahora es opcional. Al abrir AbapIDE por primera vez pregunta si lo quieres, y se puede poner o quitar en *Ajustes → General*. Quien ya usaba el programa lo conserva hasta que lo quite.
 - En inglés, la opción «(ninguno)» de algunos desplegables de Fiori salía sin traducir.
 
-## 0.1.5 (2026-12-28)
+## 0.1.5
 
 **Cambios**
 
 - Al guardar ajustes, sistemas, variantes o snippets podía salir un error si otro programa, como el antivirus, estaba leyendo el fichero en ese momento. Ahora espera un poco y lo vuelve a intentar.
 
-## 0.1.4 (2026-12-28)
+## 0.1.4
 
 **Cambios**
 
@@ -74,7 +83,7 @@
 
 La traducción se ha probado con un SAP simulado, todavía no con uno real: pruébala antes con un objeto que no importe.
 
-## 0.1.3 (2026-12-28)
+## 0.1.3
 
 AbapIDE es un editor de escritorio para programar en SAP (ABAP, RAP, OData y Fiori) sin usar Eclipse.
 
@@ -85,7 +94,7 @@ AbapIDE es un editor de escritorio para programar en SAP (ABAP, RAP, OData y Fio
 
 **Cómo actualizar:** si ya usas la 0.1.1 o una posterior, no tienes que hacer nada; se instala al cerrar el programa. Si es la primera vez, descarga el `.exe` y ábrelo. Windows puede pedir confirmación porque no lleva certificado.
 
-## 0.1.2 (2026-12-28)
+## 0.1.2
 
 **Cambios**
 
@@ -94,7 +103,7 @@ AbapIDE es un editor de escritorio para programar en SAP (ABAP, RAP, OData y Fio
 - Al reiniciar para actualizar, el aviso dice que se está actualizando. Antes hablaba del primer uso.
 - Al abrir un objeto, sus elementos de texto se distinguen del programa en la lista de abiertos.
 
-## 0.1.1 (2026-12-28)
+## 0.1.1
 
 Primera versión publicada, y la primera que se actualiza sola.
 

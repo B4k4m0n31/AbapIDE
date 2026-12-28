@@ -19,13 +19,13 @@ Los detalles, en [Empezar](docs/empezar.md).
 
 | Apartado | Para qué |
 |---|---|
-| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; renombrar y extraer métodos, atajos, historial de versiones y snippets |
+| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; renombrar y extraer métodos, atajos, anotaciones CDS, historial de versiones y snippets |
 | [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma |
 | [Datos y consola SQL](docs/datos.md) | Ver tablas y vistas al estilo de `SE16N`, con ayudas de búsqueda y variantes, o con SQL |
 | [Calidad](docs/calidad.md) | Tests unitarios, ATC, correcciones rápidas y abaplint |
 | [Ejecutar y depurar](docs/depurador.md) | Depurador, volcados de `ST22`, clases de consola, programas y transacciones |
 | [Órdenes de transporte](docs/transportes.md) | Consultar, repartir y liberar |
-| [RAP y OData](docs/rap-odata.md) | Generar, publicar y probar servicios |
+| [RAP y OData](docs/rap-odata.md) | Generar, publicar y probar servicios; métodos de los comportamientos; control de acceso de las vistas CDS |
 | [Fiori](docs/fiori.md) | Crear, editar, ver y desplegar aplicaciones Fiori y SAPUI5 |
 | [Claude Code](docs/claude-code.md) | Pedir cambios a Claude, siempre con un plan que apruebas tú |
 | [Ajustes, idioma y pestañas](docs/ajustes.md) | Idioma, tema, sistemas por cliente y qué se reabre al arrancar |

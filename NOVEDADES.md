@@ -2,6 +2,16 @@
 
 Qué cambia en cada versión, explicado para quien usa ABAP IDE sin conocer el código.
 
+## 0.1.7 (2026-12-28)
+
+**Novedades**
+
+- Cada sistema lleva su tipo, con un color y su nombre: desarrollo (verde), calidad o pruebas (ámbar) y productivo (rojo). Se ve en el explorador, en las pestañas y en la barra de abajo. Al conectar se pregunta a SAP de qué tipo es, y se puede elegir a mano.
+
+**Cambios**
+
+- En los sistemas productivos ahora solo se puede consultar: no deja guardar, activar, crear, ejecutar clases ni tests, transportar, publicar ni desplegar. Tampoco puede hacerlo Claude Code. Antes de abrir una transacción o activar el depurador, avisa. Si SAP dice que un sistema que ya tenías es productivo, esto se le aplica al conectar.
+
 ## 0.1.6 (2026-12-28)
 
 **Cambios**

@@ -27,3 +27,19 @@ En SAP hacen falta el nodo `/sap/bc/adt` activo en `SICF` y las autorizaciones d
 ## Qué necesita internet
 
 El IDE no necesita internet, solo llegar por red a tu servidor SAP. Sí hace falta para SAP BTP, para un proveedor de SSO en la nube, para Guided Answers, para Claude Code, para la lista de versiones y la ayuda de las librerías exclusivas de SAPUI5, y para la vista previa Fiori con SAPUI5 de `ui5.sap.com` (se puede usar en su lugar el del propio sistema).
+
+## Tipo de sistema
+
+![Un sistema productivo: aviso en rojo y código en solo lectura](img/productivo.png)
+
+Cada sistema se marca con un color y su nombre en el explorador, en las pestañas y en la barra de abajo:
+
+| Tipo | Color | Qué se puede hacer |
+|---|---|---|
+| Desarrollo | Verde | Todo |
+| Calidad o pruebas | Ámbar | Todo |
+| Productivo | Rojo | Solo consultar |
+
+Al conectar, el IDE pregunta a SAP de qué tipo es el mandante. Para elegirlo a mano, clic derecho sobre el sistema y «Tipo de sistema…», o desde *Ajustes → Clientes y sistemas*. Lo elegido a mano manda; si SAP dice que es productivo y lo has marcado como otra cosa, avisa cada vez que conectas. En SAP BTP, o si no tienes permiso para leer ese dato, queda «Sin clasificar» y no se bloquea nada: elígelo tú.
+
+**En un productivo** se puede leer y comparar código, ver datos, usar la consola SQL, pasar ATC y ver órdenes. No se puede guardar, activar, crear, ejecutar clases ni tests, transportar, publicar, traducir ni desplegar. Las transacciones, los programas, las aplicaciones y el depurador se pueden abrir, pero antes avisa: ahí el IDE no puede impedir los cambios. Para permitirlos, cambia el tipo de sistema; pide confirmación.

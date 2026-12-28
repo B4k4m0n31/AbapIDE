@@ -3,6 +3,7 @@
 [← Índice](../README.md)
 
 - Solo se ha probado con un SAP simulado, no con un sistema SAP real. Las aplicaciones generadas sí se han arrancado con SAPUI5 auténtico, pero con datos simulados. Lo más sensible a la versión del sistema es el depurador, la publicación V4, la vista previa de Fiori y el inicio de sesión de BTP.
+- El tipo de sistema sale de la configuración del mandante en SAP. Si no se puede leer, o en SAP BTP, queda «Sin clasificar» y **no se bloquea nada**: hay que elegirlo a mano.
 - El generador RAP exige un sistema que lo ofrezca por ADT (S/4HANA o BTP recientes).
 - No crea proyectos clásicos de SEGW; se puede abrir la transacción `SEGW`.
 - Los ficheros de una aplicación UI5 desplegada se ven, pero se editan en tu carpeta local.

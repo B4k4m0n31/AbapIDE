@@ -1,5 +1,16 @@
 # Novedades
 
+## 0.1.10 (2026-12-28)
+
+**Novedades**
+
+- Renombrar en todo el sistema (`Mayús+Alt+R`): cambia el nombre de una variable, un método, un atributo… en todos los objetos que lo usan. Antes de guardar nada enseña qué va a cambiar en cada uno.
+- Extraer método (`Mayús+Alt+M`): lleva las instrucciones seleccionadas a un método nuevo, con los parámetros que propone SAP, y deja la llamada en su lugar. También con vista previa.
+
+**Correcciones**
+
+- Después de cerrar una comparación de versiones o un plan de Claude Code, el botón derecho podía dejar de abrir el menú del editor.
+
 ## 0.1.9 (2026-12-28)
 
 **Novedades**

@@ -35,6 +35,8 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Comprobar con ATC | `Ctrl+Mayús+F2` |
 | Corrección rápida | `Ctrl+1` / `Ctrl+.` |
 | Historial de versiones y comparación | `Ctrl+Mayús+H` |
+| Renombrar en todo el sistema | `Mayús+Alt+R` |
+| Extraer método | `Mayús+Alt+M` |
 | Insertar snippet | `Ctrl+Mayús+J` |
 | Elementos de texto | `Ctrl+Alt+L` |
 | Ayuda ABAP | `F1` |
@@ -44,6 +46,23 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 ## Cómo se guarda
 
 Al guardar, el objeto se bloquea, se compara con lo que cargaste, se escribe y se desbloquea. Si otra persona lo cambió, pregunta antes de sobrescribir. Si el paquete se transporta, pide la orden. A diferencia de Eclipse, **no** mantiene el bloqueo mientras editas.
+
+## Renombrar y extraer método
+
+![Vista previa de un cambio de nombre: los objetos afectados y, en el primero, la línea antes y después](img/renombrar.png)
+
+**Renombrar** (`Mayús+Alt+R`, o clic derecho en el código) cambia el nombre que hay bajo el cursor —una variable, un método, un atributo, un parámetro…— en todos los sitios donde se usa, también en otros objetos.
+
+**Extraer método** (`Mayús+Alt+M`) lleva las instrucciones seleccionadas a un método nuevo de la misma clase y deja en su lugar la llamada. SAP propone los parámetros; tú eliges el nombre, quién lo puede usar y si es estático.
+
+En los dos casos los cambios los calcula SAP, y funciona así:
+
+1. SAP trabaja con el código guardado: si tienes cambios sin guardar, se pregunta antes.
+2. Se abre una página con todos los objetos afectados y sus diferencias. Hasta aquí no se ha cambiado nada, y «Descartar» lo deja como estaba.
+3. «Aplicar los cambios» pide la orden de transporte si hace falta y los guarda en SAP. Si alguien ha cambiado uno de esos objetos desde la vista previa, no se guarda ninguno.
+4. Los objetos quedan guardados sin activar. El botón de esa página los activa todos juntos.
+
+**No se deshace con `Ctrl+Z`**, porque ya está guardado en SAP: para volver atrás, renómbralo otra vez. En los sistemas productivos no se puede aplicar.
 
 ## Historial de versiones
 

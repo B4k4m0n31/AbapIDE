@@ -19,7 +19,7 @@ Los detalles, en [Empezar](docs/empezar.md).
 
 | Apartado | Para qué |
 |---|---|
-| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; atajos, historial de versiones y snippets |
+| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; renombrar y extraer métodos, atajos, historial de versiones y snippets |
 | [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma |
 | [Datos y consola SQL](docs/datos.md) | Ver tablas y vistas al estilo de `SE16N`, con ayudas de búsqueda y variantes, o con SQL |
 | [Calidad](docs/calidad.md) | Tests unitarios, ATC, correcciones rápidas y abaplint |

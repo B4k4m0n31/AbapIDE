@@ -1,6 +1,19 @@
 # Novedades
 
-Qué cambia en cada versión, explicado para quien usa ABAP IDE sin conocer el código.
+## 0.1.8 (2026-12-28)
+
+**Novedades**
+
+- Estilos para el código, elegidos por separado para el modo oscuro y el claro: Monokai, Dracula, Nord, Solarized, GitHub, uno con los colores de SAP GUI y dos de alto contraste. Se puede cambiar cada color y guardar estilos propios. Están en *Ajustes → Editor*.
+
+**Cambios**
+
+- El aviso que sale mientras se instala una actualización solo dice que se está actualizando, sin el número de versión.
+- El tema claro u oscuro se cambia solo en *Ajustes → General*: ya no hay un botón en la barra de la izquierda.
+
+**Correcciones**
+
+- Al cambiar el tamaño de letra o el tema en los ajustes, la página se recargaba y el campo perdía la selección.
 
 ## 0.1.7 (2026-12-28)
 
@@ -16,7 +29,7 @@ Qué cambia en cada versión, explicado para quien usa ABAP IDE sin conocer el c
 
 **Cambios**
 
-- El sistema de demostración, el SAP simulado para probar el programa, ahora es opcional. Al abrir ABAP IDE por primera vez pregunta si lo quieres, y se puede poner o quitar en *Ajustes → General*. Quien ya usaba el programa lo conserva hasta que lo quite.
+- El sistema de demostración, el SAP simulado para probar el programa, ahora es opcional. Al abrir AbapIDE por primera vez pregunta si lo quieres, y se puede poner o quitar en *Ajustes → General*. Quien ya usaba el programa lo conserva hasta que lo quite.
 - En inglés, la opción «(ninguno)» de algunos desplegables de Fiori salía sin traducir.
 
 ## 0.1.5 (2026-12-28)
@@ -38,7 +51,7 @@ La traducción se ha probado con un SAP simulado, todavía no con uno real: pru�
 
 ## 0.1.3 (2026-12-28)
 
-ABAP IDE es un editor de escritorio para programar en SAP (ABAP, RAP, OData y Fiori) sin usar Eclipse.
+AbapIDE es un editor de escritorio para programar en SAP (ABAP, RAP, OData y Fiori) sin usar Eclipse.
 
 **Cambios**
 

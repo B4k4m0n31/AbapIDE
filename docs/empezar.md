@@ -4,7 +4,7 @@
 
 ## Instalar
 
-Descarga el `.exe` de la [última versión](https://github.com/B4k4m0n31/AbapIDE/releases/latest) y ábrelo. Es un único fichero: no se instala ni necesita Node.js. **La primera vez** se descomprime en `%LOCALAPPDATA%\ABAP IDE\programa` (unos 325 MB) y tarda unos segundos; después abre directamente. Cada versión nueva repite ese paso una vez y quita la copia anterior. No está firmado, así que Windows puede pedir confirmación la primera vez. Los sistemas se guardan en `%APPDATA%\ABAP IDE`.
+Descarga [AbapIDE.exe](https://github.com/B4k4m0n31/AbapIDE/releases/latest/download/AbapIDE.exe) y ábrelo. El enlace lleva siempre a la última versión y el nombre no cambia, así que puedes crear accesos directos. Es un único fichero: no se instala ni necesita Node.js. **La primera vez** se descomprime en `%LOCALAPPDATA%\AbapIDE\programa` (unos 325 MB) y tarda unos segundos; después abre directamente. Cada versión nueva repite ese paso una vez y quita la copia anterior. No está firmado, así que Windows puede pedir confirmación la primera vez. Los sistemas se guardan en `%APPDATA%\AbapIDE`.
 
 ### Sistema de demostración
 

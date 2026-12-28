@@ -52,4 +52,4 @@ Muestra quién cambió cada fuente, cuándo y con qué orden. Compara una versi�
 
 ## Snippets
 
-Hay de serie para ABAP, CDS, comportamiento RAP y XML. Se usan escribiendo su abreviatura y `Tab`. «Snippets: ver, crear e importar» permite crear los tuyos, copiar uno de serie para cambiarlo y compartirlos en un fichero con el formato de VSCode. Además de las variables de VSCode, entienden `$SAP_OBJECT`, `$SAP_USER` y `$SAP_SYSTEM`.
+Hay snippets por defecto para ABAP, CDS, comportamiento RAP y XML. Se usan escribiendo su abreviatura y `Tab`. «Snippets: ver, crear e importar» permite crear los tuyos, copiar uno por defecto para cambiarlo y compartirlos en un fichero con el formato de VSCode. Además de las variables de VSCode, entienden `$SAP_OBJECT`, `$SAP_USER` y `$SAP_SYSTEM`.

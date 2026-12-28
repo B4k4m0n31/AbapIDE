@@ -1,4 +1,4 @@
-# ABAP IDE
+# AbapIDE
 
 Editor de escritorio para ABAP con el aspecto y los atajos de VSCode, conectado a SAP por los mismos servicios REST que usan las ABAP Development Tools de Eclipse (`/sap/bc/adt`). No necesita Eclipse instalado. Está en español y en inglés.
 
@@ -10,7 +10,7 @@ Las imágenes de la documentación son del sistema de demostración que trae el 
 
 ## Empezar en dos minutos
 
-1. Descarga el `.exe` de la [última versión](https://github.com/B4k4m0n31/AbapIDE/releases/latest) y ábrelo. No se instala nada más y se actualiza solo.
+1. Descarga [AbapIDE.exe](https://github.com/B4k4m0n31/AbapIDE/releases/latest/download/AbapIDE.exe), siempre la última versión, y ábrelo. No se instala nada más y se actualiza solo.
 2. Elige «Probar con datos de ejemplo» para verlo sin SAP, si has incluido el sistema de demostración, o «Añadir sistema SAP» para conectar el tuyo con contraseña, SSO o SAP BTP.
 
 Los detalles, en [Empezar](docs/empezar.md).

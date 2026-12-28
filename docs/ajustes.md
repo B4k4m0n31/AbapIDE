@@ -16,6 +16,4 @@ Se puede cambiar cada color, poner los comentarios en cursiva y las palabras cla
 
 **Tipo de sistema.** Se cambia en cada sistema con «Tipo de sistema…». Se explica en [Empezar](empezar.md#tipo-de-sistema).
 
-**Sistema de demostración.** Se pone o se quita en *Ajustes → General*. Al quitarlo se cierran sus pestañas y, si hay cambios sin guardar, pregunta antes.
-
 **Pestañas al arrancar.** Vuelven los objetos abiertos, con el cursor donde estaba, y también las tablas, órdenes, servicios OData, aplicaciones y ficheros de proyectos. Si la contraseña del sistema está recordada, se conecta solo; si no, vuelven al conectar. No se reabren las transacciones, las consolas SQL, las conversaciones con Claude ni el sistema de ejemplo, y **lo que no se guardó no se conserva**. Se quita en *Ajustes → General*.

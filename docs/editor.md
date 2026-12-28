@@ -21,6 +21,7 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Activar / activar todo lo inactivo | `Ctrl+F3` / `Ctrl+Mayús+F3` |
 | Pretty Printer | `Mayús+F1` |
 | Tests unitarios | `Ctrl+Mayús+F10` |
+| Volcados (`ST22`) | `Ctrl+Alt+D` |
 | Ejecutar clase en consola, o programa en SAP GUI para HTML | `F9` / `F8` |
 | Ejecutar una transacción | `Ctrl+Alt+T` |
 | Poner o quitar un punto de ruptura (o clic en el margen) | `Ctrl+Mayús+B` |

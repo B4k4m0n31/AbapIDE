@@ -6,12 +6,12 @@ Editor de escritorio para ABAP con el aspecto y los atajos de VSCode, conectado 
 
 ![El editor con un programa abierto, el explorador de paquetes y la lista de dónde se usa una clase](docs/img/editor-oscuro.png)
 
-Las imágenes de la documentación son del sistema de demostración que trae el programa.
+Las imágenes de la documentación son de un SAP simulado, con datos inventados.
 
 ## Empezar en dos minutos
 
 1. Descarga [AbapIDE.exe](https://github.com/B4k4m0n31/AbapIDE/releases/latest/download/AbapIDE.exe), siempre la última versión, y ábrelo. No se instala nada más y se actualiza solo.
-2. Elige «Probar con datos de ejemplo» para verlo sin SAP, si has incluido el sistema de demostración, o «Añadir sistema SAP» para conectar el tuyo con contraseña, SSO o SAP BTP.
+2. Elige «Añadir sistema SAP» para conectar el tuyo con contraseña, SSO o SAP BTP.
 
 Los detalles, en [Empezar](docs/empezar.md).
 
@@ -23,7 +23,7 @@ Los detalles, en [Empezar](docs/empezar.md).
 | [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma |
 | [Datos y consola SQL](docs/datos.md) | Ver tablas y vistas al estilo de `SE16N`, con ayudas de búsqueda y variantes, o con SQL |
 | [Calidad](docs/calidad.md) | Tests unitarios, ATC, correcciones rápidas y abaplint |
-| [Ejecutar y depurar](docs/depurador.md) | Depurador, clases de consola, programas y transacciones |
+| [Ejecutar y depurar](docs/depurador.md) | Depurador, volcados de `ST22`, clases de consola, programas y transacciones |
 | [Órdenes de transporte](docs/transportes.md) | Consultar, repartir y liberar |
 | [RAP y OData](docs/rap-odata.md) | Generar, publicar y probar servicios |
 | [Fiori](docs/fiori.md) | Crear, editar, ver y desplegar aplicaciones Fiori y SAPUI5 |

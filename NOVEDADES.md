@@ -1,5 +1,19 @@
 # Novedades
 
+## 0.1.9 (2026-12-28)
+
+**Novedades**
+
+- Volcados (`ST22`) sin salir del programa: lista de los errores que han detenido un programa, tuyos o de otros usuarios, con la descripción, el código, la pila de llamadas y el volcado completo. Un botón abre la línea que falló, y se pueden poner puntos de ruptura en ella, en el resto del código y en cada nivel de la pila. Están en la paleta, en *Ejecución y depuración* y con `Ctrl+Alt+D`.
+
+**Cambios**
+
+- El programa ya no incluye el sistema de demostración, el SAP simulado con datos de ejemplo. Tampoco pregunta por él al abrirse por primera vez ni aparece en los ajustes. Tus sistemas y ajustes no cambian.
+
+**Correcciones**
+
+- Al abrir un objeto en una línea concreta desde una página, como los ajustes o una orden, el editor a veces se quedaba al principio del código.
+
 ## 0.1.8 (2026-12-28)
 
 **Novedades**

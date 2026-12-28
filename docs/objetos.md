@@ -27,6 +27,17 @@ Los errores se ven mientras escribes y no se puede guardar con ellos. Al cambiar
 
 - **Traducir elementos de texto**: SAP no lo permite por ADT. «Traducir en SAP» abre el objeto en `SE38` (programas y grupos de funciones) o `SE24` (clases), dentro del IDE o, si el sistema tiene SAP GUI configurado, donde elijas. Allí es *Pasar a → Traducción*. En SAP BTP no hay transacciones.
 
+## Borrar y cambiar de paquete
+
+![Confirmación antes de borrar un include: qué programa lo usa y que hay cambios sin guardar](img/borrar.png)
+
+Con clic derecho en el explorador, o en la paleta para el objeto abierto. Solo se pueden borrar o mover objetos propios (`Z…`, `Y…` o con espacio de nombres), nunca los de SAP.
+
+- **Borrar**: antes enseña qué otros objetos lo usan, qué contiene y en qué orden se registra, y hay que escribir el nombre para confirmarlo. **No se puede deshacer desde el IDE.** Un grupo de funciones se borra con sus módulos; un paquete, solo si está vacío. Si el objeto estaba abierto, se cierra su pestaña.
+- **Cambiar de paquete**: eliges el nuevo, confirmas y, si hace falta, la orden de transporte. Al acabar se comprueba en SAP que el objeto está donde debe. Un módulo de función va siempre con su grupo.
+
+Se hace objeto a objeto. SAP puede negarse, por ejemplo si otra persona lo está editando o si tu sistema no ofrece el cambio de paquete por ADT: se enseña su mensaje.
+
 ## Textos por idioma
 
 ![Confirmación antes de guardar una traducción: qué texto cambia y en qué orden se registra](img/traducir-plan.png)

@@ -1,5 +1,19 @@
 # Novedades
 
+## 0.1.14
+
+**Novedades**
+
+- Comprobar una orden de transporte antes de liberarla: un solo informe con los objetos sin activar, lo que falta en la orden, los hallazgos de ATC y los tests que fallan. No cambia nada, y al liberar te recuerda lo que encontró.
+- Transacciones de SAP agrupadas por tarea (tablas, jobs, IDocs, permisos…), con filtro, favoritas y recientes.
+- Borrar objetos y cambiarlos de paquete sin salir del programa, con clic derecho en el explorador. Antes de borrar te dice qué otros objetos lo usan y te pide escribir el nombre. Los objetos de SAP no se pueden tocar.
+- Buscar un texto en el código de todo un paquete y sus subpaquetes: clic derecho en el paquete o `Ctrl+Alt+F`. Los resultados salen por objeto, con la línea marcada, y se abren con un clic. Admite expresiones regulares y dejar fuera los comentarios.
+- Si el programa se cierra de golpe, ya no se pierde lo que no habías guardado: vuelve a su pestaña, sin guardar, la próxima vez que lo abres. Si otra persona cambió el objeto mientras tanto, te avisa.
+
+**Correcciones**
+
+- La primera vez que se abría una versión, a veces el programa no arrancaba y salía un error, si el antivirus estaba revisando los ficheros en ese momento. Ahora espera a que termine.
+
 ## 0.1.13
 
 **Mejoras**

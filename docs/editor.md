@@ -15,6 +15,7 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Dónde se usa | `Ctrl+Mayús+G` / `Mayús+F12` |
 | Jerarquía de tipos | `F4` |
 | Esquema del objeto | `Ctrl+O` |
+| Buscar texto en el código de un paquete | `Ctrl+Alt+F` |
 | Localizar en el explorador | `Mayús+Alt+L` |
 | Guardar | `Ctrl+S` |
 | Comprobar sintaxis (también al escribir) | `Ctrl+F2` |
@@ -43,9 +44,33 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Nuevo objeto | `Ctrl+N` |
 | Paleta con todas las órdenes | `Ctrl+Mayús+P` |
 
+## Buscar en el código de un paquete
+
+![Resultados de una búsqueda: los objetos y, en cada uno, las líneas con el texto marcado](img/buscar-texto.png)
+
+Encuentra un texto —una tabla, un literal, una llamada— en todo el código de un paquete. Se abre con clic derecho en el paquete, con `Ctrl+Alt+F` o desde la vista de búsqueda. Si tienes algo seleccionado en el editor, ya viene escrito. Al pulsar un resultado se abre esa línea.
+
+- **Dónde busca:** clases (con sus tests y tipos locales), interfaces, programas, includes, módulos de función, tablas y estructuras, vistas CDS, controles de acceso, extensiones de metadatos, comportamientos y definiciones de servicio.
+- **Opciones:** entrar en los subpaquetes, contar los comentarios, distinguir mayúsculas y usar una expresión regular, que se aplica línea a línea.
+- **Lo que tienes abierto** se busca tal como está en el editor, con los cambios sin guardar.
+- **En `$TMP`** solo mira tus objetos.
+
+El IDE lee los objetos uno a uno, porque la búsqueda propia de SAP no está en todos los sistemas. Un paquete con cientos de objetos puede tardar varios minutos: los resultados salen según llegan, y se puede parar en cualquier momento. Los objetos que no se pueden leer se dicen al final.
+
 ## Cómo se guarda
 
 Al guardar, el objeto se bloquea, se compara con lo que cargaste, se escribe y se desbloquea. Si otra persona lo cambió, pregunta antes de sobrescribir. Si el paquete se transporta, pide la orden. A diferencia de Eclipse, **no** mantiene el bloqueo mientras editas.
+
+## Si el programa se cierra de golpe
+
+Mientras escribes, lo que no has guardado se copia en tu equipo cada segundo. Si se va la luz, se apaga Windows o el programa falla, la próxima vez vuelve a su pestaña, **sin guardar**, y un aviso dice de qué objetos se trata:
+
+- Revísalo y guárdalo. `Ctrl+Z` vuelve a lo que hay en SAP.
+- Si otra persona cambió el objeto mientras tanto, te avisa, y al guardar eliges con qué versión te quedas.
+- Los cambios de un sistema vuelven al conectar con él. Si recuerdas su contraseña, se conecta solo.
+- Si el objeto ya no existe, puedes guardar tu texto en un fichero.
+
+Vale para el código, los formularios, los textos, las traducciones y los ficheros de proyectos Fiori. Si sales y eliges «Salir sin guardar», no se conserva nada.
 
 ## Renombrar y extraer método
 

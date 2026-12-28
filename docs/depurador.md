@@ -30,3 +30,13 @@ Debajo está el volcado completo por capítulos: variables, campos del sistema, 
 ## Programas y transacciones
 
 Se abren en una pestaña con SAP GUI para HTML (nodo SICF `/sap/bc/gui/sap/its/webgui`). Si rellenas la entrada de SAP Logon del sistema, también en SAP GUI para Windows. BTP ABAP Environment no tiene transacciones ni programas: allí se ejecutan clases.
+
+`Ctrl+Alt+T` ejecuta una transacción por su código o su descripción. «Transacciones por tarea», en la paleta o en el botón de lista de «Ejecución y depuración», abre una página con las más usadas agrupadas por lo que quieres hacer: tablas, parametrización, errores, jobs, IDocs, permisos, transportes…
+
+![Las transacciones agrupadas por tarea, con una favorita](img/transacciones.png)
+
+- El filtro busca por código, por descripción y por tarea, y también entre las transacciones del sistema, con las tuyas. `Intro` abre la primera, o la que coincida con el código.
+- La estrella guarda una transacción en favoritas. Las favoritas y las recientes salen las primeras y valen para todos los sistemas de este equipo.
+- Si el sistema tiene entrada de SAP Logon, cada línea lleva un botón para abrirla en SAP GUI para Windows.
+
+La lista es fija: que salga una transacción no quiere decir que exista en tu sistema ni que tengas permiso. Eso lo dice SAP al abrirla.

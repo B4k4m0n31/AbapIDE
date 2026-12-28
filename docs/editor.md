@@ -1,0 +1,55 @@
+# Editor y navegación
+
+[← Índice](../README.md)
+
+El explorador muestra los paquetes y sus objetos; los objetos se abren en pestañas, como en VSCode. El código se comprueba y se completa contra SAP mientras escribes. Se pueden crear clases, interfaces, programas, includes, grupos y módulos de función, tablas, dominios, elementos de datos, clases de mensajes, vistas CDS, extensiones de metadatos, comportamientos RAP y definiciones de servicio.
+
+## Órdenes y atajos
+
+| | Atajo |
+|---|---|
+| Abrir objeto por nombre, con comodines | `Ctrl+Mayús+A` / `Ctrl+P` |
+| Ir a la definición; desde la definición, a la implementación | `F3` / `F12` / `Ctrl+clic` |
+| Ir a la implementación | `Ctrl+F12` |
+| Volver y avanzar por el historial | `Alt+←` / `Alt+→` |
+| Dónde se usa | `Ctrl+Mayús+G` / `Mayús+F12` |
+| Jerarquía de tipos | `F4` |
+| Esquema del objeto | `Ctrl+O` |
+| Localizar en el explorador | `Mayús+Alt+L` |
+| Guardar | `Ctrl+S` |
+| Comprobar sintaxis (también al escribir) | `Ctrl+F2` |
+| Activar / activar todo lo inactivo | `Ctrl+F3` / `Ctrl+Mayús+F3` |
+| Pretty Printer | `Mayús+F1` |
+| Tests unitarios | `Ctrl+Mayús+F10` |
+| Ejecutar clase en consola, o programa en SAP GUI para HTML | `F9` / `F8` |
+| Ejecutar una transacción | `Ctrl+Alt+T` |
+| Poner o quitar un punto de ruptura (o clic en el margen) | `Ctrl+Mayús+B` |
+| Depurar: entrar, pasar por encima, salir, continuar | `F5` / `F6` / `F7` / `F8` |
+| Depurar: ejecutar hasta el cursor / terminar | `Mayús+F8` / `Mayús+F5` |
+| Vistas de depuración, RAP y OData, Fiori | `Ctrl+Mayús+D` / `R` / `I` |
+| Órdenes de transporte | `Ctrl+Mayús+Y` |
+| Ver los datos de la tabla o vista CDS abierta | `F9` |
+| Vista de tablas y consola SQL | `Ctrl+Mayús+T` |
+| Consola SQL (`F9` ejecuta) | `Ctrl+Mayús+Q` |
+| Comprobar con ATC | `Ctrl+Mayús+F2` |
+| Corrección rápida | `Ctrl+1` / `Ctrl+.` |
+| Historial de versiones y comparación | `Ctrl+Mayús+H` |
+| Insertar snippet | `Ctrl+Mayús+J` |
+| Elementos de texto | `Ctrl+Alt+L` |
+| Ayuda ABAP | `F1` |
+| Nuevo objeto | `Ctrl+N` |
+| Paleta con todas las órdenes | `Ctrl+Mayús+P` |
+
+## Cómo se guarda
+
+Al guardar, el objeto se bloquea, se compara con lo que cargaste, se escribe y se desbloquea. Si otra persona lo cambió, pregunta antes de sobrescribir. Si el paquete se transporta, pide la orden. A diferencia de Eclipse, **no** mantiene el bloqueo mientras editas.
+
+## Historial de versiones
+
+![Dos versiones de una clase comparadas, con las líneas añadidas en verde](img/historial.png)
+
+Muestra quién cambió cada fuente, cuándo y con qué orden. Compara una versión con lo que hay en el editor, con otra versión o con el mismo objeto en otro sistema conectado, y permite recuperarla (queda sin guardar). SAP guarda las versiones al liberar órdenes y en algún otro caso, no en cada guardado.
+
+## Snippets
+
+Hay de serie para ABAP, CDS, comportamiento RAP y XML. Se usan escribiendo su abreviatura y `Tab`. «Snippets: ver, crear e importar» permite crear los tuyos, copiar uno de serie para cambiarlo y compartirlos en un fichero con el formato de VSCode. Además de las variables de VSCode, entienden `$SAP_OBJECT`, `$SAP_USER` y `$SAP_SYSTEM`.

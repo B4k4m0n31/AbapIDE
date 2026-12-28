@@ -1,0 +1,23 @@
+# Empezar
+
+[← Índice](../README.md)
+
+## Instalar
+
+Descarga el `.exe` de la [última versión](https://github.com/B4k4m0n31/AbapIDE/releases/latest) y ábrelo. Es un único fichero: no se instala ni necesita Node.js. **La primera vez** se descomprime en `%LOCALAPPDATA%\ABAP IDE\programa` (unos 325 MB) y tarda unos segundos; después abre directamente. Cada versión nueva repite ese paso una vez y quita la copia anterior. No está firmado, así que Windows puede pedir confirmación la primera vez. Los sistemas se guardan en `%APPDATA%\ABAP IDE`.
+
+## Conectar
+
+![Pantalla de inicio, con los botones para añadir un sistema SAP o probar con datos de ejemplo](img/inicio.png)
+
+- **Sin SAP a mano:** «Probar con datos de ejemplo» abre un sistema simulado dentro de la propia aplicación.
+- **Con tu sistema:** «Añadir sistema SAP» y elige cómo entras:
+  - **Usuario y contraseña:** la misma dirección HTTP(S) que usa Eclipse.
+  - **SSO:** abre una ventana de navegador para SAML, Kerberos o certificado y usa la sesión que SAP crea en ella.
+  - **SAP BTP:** pega la clave de servicio (JSON) de la instancia ABAP Environment. El token se renueva solo.
+
+En SAP hacen falta el nodo `/sap/bc/adt` activo en `SICF` y las autorizaciones de desarrollo habituales de ADT (`S_ADT_RES`, `S_DEVELOP`).
+
+## Qué necesita internet
+
+El IDE no necesita internet, solo llegar por red a tu servidor SAP. Sí hace falta para SAP BTP, para un proveedor de SSO en la nube, para Guided Answers, para Claude Code, para la lista de versiones y la ayuda de las librerías exclusivas de SAPUI5, y para la vista previa Fiori con SAPUI5 de `ui5.sap.com` (se puede usar en su lugar el del propio sistema).

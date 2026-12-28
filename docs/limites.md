@@ -1,0 +1,13 @@
+# Límites conocidos
+
+[← Índice](../README.md)
+
+- Solo se ha probado con un SAP simulado, no con un sistema SAP real. Las aplicaciones generadas sí se han arrancado con SAPUI5 auténtico, pero con datos simulados. Lo más sensible a la versión del sistema es el depurador, la publicación V4, la vista previa de Fiori y el inicio de sesión de BTP.
+- El generador RAP exige un sistema que lo ofrezca por ADT (S/4HANA o BTP recientes).
+- No crea proyectos clásicos de SEGW; se puede abrir la transacción `SEGW`.
+- Los ficheros de una aplicación UI5 desplegada se ven, pero se editan en tu carpeta local.
+- De las herramientas Fiori no se incluyen: generadores Yeoman de terceros, servidor MCP, edición visual de páginas con «building blocks», proyectos CAP (CDS) ni proyectos de adaptación. No se comprueba el código JavaScript o TypeScript contra la API de UI5. Los ficheros se despliegan tal como están, sin compilar ni minificar; TypeScript hay que compilarlo antes y desplegar `dist`.
+- En ATC no se pueden pedir exenciones. El historial y la comparación entre sistemas van objeto a objeto, no por paquete u orden. abaplint no conoce los demás objetos del sistema, así que omite lo que dependa de ellos, y no revisa includes sueltos.
+- En las órdenes de transporte no se pueden borrar órdenes, quitar objetos ni ver los registros de transporte.
+- Los objetos sin código fuente (tipos de tabla, ayudas de búsqueda…) se ven como XML de solo lectura. Los dominios y elementos de datos tienen formulario, pero en él no se cambia la descripción del objeto. De sus traducciones se pueden escribir las etiquetas y los valores fijos, solo en sistemas con XCO y en paquetes que se transportan.
+- Los elementos de texto se editan solo en el idioma original del objeto; para traducirlos se abre SAP. Los mensajes se pueden traducir, pero no la descripción de la clase. Los textos largos de los mensajes se conservan, pero se escriben en `SE91`. Los sistemas antiguos pueden no ofrecer los elementos de texto por ADT; el IDE lo avisa.

@@ -1,5 +1,13 @@
 # Novedades
 
+## 0.1.13
+
+**Mejoras**
+
+- AbapIDE se abre antes: a partir de la segunda vez, la ventana tarda aproximadamente la mitad en estar lista.
+- El ejecutable ocupa un 17 % menos (unos 90 MB en lugar de 108), así que cada actualización se descarga antes.
+- Reorganización interna, sin cambios en lo que hace el programa.
+
 ## 0.1.12
 
 **Novedades**

@@ -1,5 +1,43 @@
 # Novedades
 
+## 0.1.17
+
+**Novedades**
+
+- Nueva vista «Análisis de errores» en la barra de la izquierda: junta los registros, los volcados y las transacciones de SAP que ayudan a encontrar un error.
+- Los volcados, los errores de SAP Gateway, el log de aplicación (`SLG1`) y los mensajes del sistema se ven en una sola lista, por fecha, con filtros. Un error de Gateway enseña su detalle y lleva al código.
+- Ejecutar módulos de función y métodos con un formulario, como en `SE37` y `SE24`. Las estructuras se rellenan campo a campo y las tablas por filas, que también se pueden pegar desde una hoja de cálculo. Los cambios pendientes se deshacen al terminar, salvo que se pida guardarlos.
+- Trazas de rendimiento: cuánto tarda cada método y cada acceso a la base de datos, sin abrir `SAT`.
+- Cobertura de los tests: el margen enseña en verde y rojo qué líneas se han probado.
+- Generar el esqueleto de los tests de una clase o de una vista CDS, con dobles de las tablas que usan.
+- Puntos de registro: guardan un valor cada vez que se pasa por una línea, sin parar el programa ni cambiarlo.
+- Depurar lo que ejecuta otro usuario, como una petición de OData o un proceso de fondo.
+- Pedir exenciones de ATC desde el propio hallazgo, con su motivo y quién la aprueba.
+- Revisar en una sola página todos los cambios de una orden y anotar comentarios.
+- Comparar un paquete o una orden entera con otro sistema: qué es distinto, qué falta y qué sobra.
+- Repositorios de Git, con abapGit y gCTS: traer, ver qué ha cambiado, subir y cambiar de rama.
+- Comprobar si un objeto o un paquete vale para ABAP Cloud, y con qué se sustituye lo que no vale.
+- El probador de OData monta la consulta eligiendo campos, condiciones, asociaciones, orden y totales.
+- También guía las acciones y funciones del servicio y el recorrido de un borrador: editar, preparar, activar y descartar. Avisa si alguien ha cambiado el registro desde que lo leíste.
+- Enviar varias peticiones de OData en un solo lote, con la opción de que se hagan todas o ninguna.
+- Guardar peticiones de OData en colecciones, con variables para cada sistema y comprobaciones de la respuesta, y ejecutarlas todas de una vez.
+- Si una petición de OData falla, buscar en SAP el volcado o el registro que ha dejado, y abrirlo en su línea.
+- Comparar el modelo de un servicio OData con el de antes o con el de otro sistema, y ver qué cambios rompen a quien ya lo usa.
+- Ver qué servicios de SAP Gateway están sin registrar, sin activar o sin alias, e ir a SAP a registrarlos.
+- El visor de tablas escribe y enseña los valores como `SE16N`: sin ceros delante, con las unidades y los idiomas de siempre.
+- Pasar de una fila de una vista CDS a sus datos relacionados.
+- Usar en el visor la misma ayuda de búsqueda que en SAP, también si tiene un programa propio.
+- Ver de qué tabla sale cada campo de una vista CDS, todo lo que lee y el SQL que tiene en la base de datos.
+- En las anotaciones CDS se proponen también los campos, asociaciones y vistas, y se avisa al momento de las que están mal escritas.
+- Probar un objeto de negocio RAP con EML desde un formulario: leer, crear, modificar, borrar y ejecutar sus acciones, sin guardar nada si no se pide.
+- Generar los tests de un comportamiento RAP, con dobles de sus tablas.
+- Ver qué autorizaciones comprueba un objeto de negocio, qué roles las dan y qué falta para publicarlo en ABAP Cloud.
+- Cambiar los atajos de teclado, con aviso si ya los usa otra orden.
+- Importar los sistemas que ya tienes en SAP Logon o en Eclipse, y buscar su dirección.
+- Extensiones del equipo: una carpeta compartida con órdenes propias y plantillas para crear objetos.
+- Documentación técnica de un paquete: objetos, campos, métodos, servicios y tablas que usa, para leerla o guardarla en un fichero.
+- Tareas de Jira en las órdenes de transporte: ver su estado, anotar la orden en la tarea y crear una orden desde una tarea.
+
 ## 0.1.16
 
 **Novedades**

@@ -17,3 +17,37 @@ Se puede cambiar cada color, poner los comentarios en cursiva y las palabras cla
 **Tipo de sistema.** Se cambia en cada sistema con «Tipo de sistema…». Se explica en [Empezar](empezar.md#tipo-de-sistema).
 
 **Pestañas al arrancar.** Vuelven los objetos abiertos, con el cursor donde estaba, y también las tablas, órdenes, servicios OData, aplicaciones y ficheros de proyectos. Si la contraseña del sistema está recordada, se conecta solo; si no, vuelven al conectar. No se reabren las transacciones, las consolas SQL, las conversaciones con Claude ni el sistema de ejemplo, ni lo que descartas al salir sin guardar. Lo que quedó a medias por un [cierre de golpe](editor.md#si-el-programa-se-cierra-de-golpe) vuelve siempre, aunque quites esta opción. Se quita en *Ajustes → General*.
+
+## Atajos de teclado
+
+![Las órdenes con sus atajos, algunos cambiados](img/atajos.png)
+
+En *Ajustes → Atajos de teclado* están todas las órdenes. «Cambiar» espera a que pulses las teclas nuevas, «Quitar» deja la orden sin atajo y «Por defecto» le devuelve el suyo. Tienen que llevar `Ctrl` o `Alt`, o ser una tecla de función.
+
+Si el atajo ya lo usa otra orden, eliges entre quitárselo o compartirlo: cuando lo comparten, se ejecuta la que valga para lo que tengas abierto. Las órdenes de las extensiones también salen aquí.
+
+## Extensiones del equipo
+
+![La carpeta del equipo, con un fichero correcto y otro con un error](img/extensiones.png)
+
+Un equipo puede compartir sus propias órdenes y plantillas en una carpeta, por ejemplo de red. Se elige en *Ajustes → Extensiones*, y «Crear un ejemplo» escribe en ella un fichero para partir de él. Al arrancar se leen todos los `.json`; lo que esté mal se explica ahí y el resto funciona.
+
+```json
+{
+  "name": "Mi equipo",
+  "commands": [
+    { "title": "Mantener parámetros", "key": "Ctrl+Alt+1", "transaction": "SM30 VIEWNAME=ZPARAMETROS;" },
+    { "title": "Buscar en la wiki", "types": ["CLAS", "PROG"], "url": "https://wiki.example.com/buscar?q=${object}" }
+  ],
+  "templates": [
+    { "title": "Clase de servicio", "type": "CLAS/OC", "name": "ZCL_", "questions": [{ "id": "metodo", "label": "Primer método" }],
+      "source": ["CLASS ${name} DEFINITION PUBLIC.", "  PUBLIC SECTION.", "    METHODS ${metodo}.", "ENDCLASS."] }
+  ]
+}
+```
+
+- Las **órdenes** salen en la paleta con el nombre del equipo delante. Cada una hace una sola cosa: `transaction`, `program`, `url`, `object` (con `type` y `name`) o `snippet`, que escribe código en el cursor. Con `"desktop": true` se usa SAP GUI para Windows, y `types` dice con qué objetos abiertos se ofrece.
+- Las **plantillas** se usan con «Nuevo objeto desde una plantilla del equipo…»: crean el objeto y dejan su código sin guardar.
+- En los textos se puede poner `${object}`, `${type}`, `${user}`, `${system}`, `${client}`, `${date}` y, en las plantillas, `${name}`, `${description}` y `${package}`. Con `questions` se pregunta lo que haga falta antes de empezar.
+
+Los ficheros no pueden ejecutar programas en tu equipo, y nada se lanza hasta que tú lo eliges.

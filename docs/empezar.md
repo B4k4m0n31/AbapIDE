@@ -18,6 +18,12 @@ Pulsa «Añadir sistema SAP» y elige cómo entras:
 
 En SAP hacen falta el nodo `/sap/bc/adt` activo en `SICF` y las autorizaciones de desarrollo habituales de ADT (`S_ADT_RES`, `S_DEVELOP`).
 
+### Importar de SAP Logon o Eclipse
+
+«Importar sistemas de SAP Logon o Eclipse…» lee los sistemas que ya tienes en este equipo. De Eclipse salen también el mandante, el usuario y el idioma. Si no están en su sitio habitual, elige el fichero o la carpeta de trabajo.
+
+Ninguno de los dos guarda siempre la dirección HTTP, así que «Buscar sus direcciones» pregunta a cada servidor marcado en los puertos habituales. Lo hace sin enviar tu usuario. Si no contesta, la dirección se ve en SAP, en `SMICM → Servicios`. Las contraseñas no se leen: se piden al conectar.
+
 ## Qué necesita internet
 
 El IDE no necesita internet, solo llegar por red a tu servidor SAP. Sí hace falta para SAP BTP, para un proveedor de SSO en la nube, para Guided Answers, para Claude Code, para la lista de versiones y la ayuda de las librerías exclusivas de SAPUI5, y para la vista previa Fiori con SAPUI5 de `ui5.sap.com` (se puede usar en su lugar el del propio sistema).

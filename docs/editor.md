@@ -22,8 +22,10 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Activar / activar todo lo inactivo | `Ctrl+F3` / `Ctrl+Mayús+F3` |
 | Pretty Printer | `Mayús+F1` |
 | Tests unitarios | `Ctrl+Mayús+F10` |
-| Volcados (`ST22`) | `Ctrl+Alt+D` |
-| Ejecutar clase en consola, o programa en SAP GUI para HTML | `F9` / `F8` |
+| Análisis de errores | `Ctrl+Mayús+X` |
+| Registros / volcados (`ST22`) / trazas de rendimiento | `Ctrl+Alt+R` / `Ctrl+Alt+D` / `Ctrl+Alt+P` |
+| Ejecutar tests con cobertura | `Ctrl+Mayús+F11` |
+| Ejecutar clase, método, módulo de función o programa | `F9` / `F8` |
 | Ejecutar una transacción | `Ctrl+Alt+T` |
 | Poner o quitar un punto de ruptura (o clic en el margen) | `Ctrl+Mayús+B` |
 | Depurar: entrar, pasar por encima, salir, continuar | `F5` / `F6` / `F7` / `F8` |
@@ -96,6 +98,12 @@ En los dos casos los cambios los calcula SAP, y funciona así:
 Al escribir `@` en una vista CDS, una extensión de metadatos, un control de acceso o una definición de servicio, se proponen las anotaciones, sus partes y los valores que admite cada una. También dentro de llaves y corchetes, como en `@UI.lineItem: [{ … }]`. Las que no corresponden a ese sitio (la cabecera o un campo) salen al final. Con el ratón encima se ve el tipo, los valores, el valor por defecto y, en las más usadas, para qué sirve.
 
 La lista es la que publica cada sistema SAP, así que coincide con su versión. Si el sistema no la ofrece, o si no estás conectado, se usa una lista propia con las más habituales.
+
+Si el valor es un campo, una asociación o una vista, también se propone dentro de las comillas. En una extensión de metadatos, los campos son los de la vista que amplía.
+
+![Aviso de una anotación mal escrita](img/anotaciones-aviso.png)
+
+Mientras escribes, se avisa de las anotaciones que no existen en el sistema, de los valores que no admiten y de los campos que la vista no tiene. No hace falta guardar ni preguntar a SAP. Si el sistema no publica su lista de anotaciones, no se avisa de los nombres, porque la lista propia no está completa.
 
 ## Historial de versiones
 

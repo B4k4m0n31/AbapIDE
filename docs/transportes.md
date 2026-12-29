@@ -6,6 +6,16 @@
 
 La vista lista tus órdenes abiertas o las de otro usuario y, si lo marcas, también las liberadas; en los sistemas recientes, solo las de las últimas cuatro semanas. Al abrir una se ven sus tareas y objetos, y cada objeto se abre con un clic si tiene editor aquí. Puedes cambiar el dueño de la orden o de una tarea, añadir usuarios y liberar.
 
+## Tareas de Jira
+
+![Una orden con su tarea de Jira y el estado en el que está](img/tareas.png)
+
+En *Ajustes → Tareas* se dice dónde lleva las tareas tu equipo: Jira en la nube, un Jira propio u otro programa del que solo se abre la página. En los dos primeros hace falta un token tuyo, que se guarda cifrado en este equipo.
+
+- La página de una orden enseña sus tareas, con su estado y quién las lleva. Se reconocen solas si su número, como `VEN-12`, está en la descripción de la orden. Con «Relacionar una tarea…» se añade otra; esa relación se guarda en este equipo, no en SAP.
+- El botón del comentario anota la orden en la tarea. Antes enseña el texto, que se puede cambiar, y solo se publica al confirmarlo.
+- Al guardar un objeto que pide orden, «Crear una orden desde una tarea…» toma la descripción de una de tus tareas abiertas. SAP admite 60 caracteres; lo demás se corta.
+
 ## Mover objetos a otra orden
 
 ![Confirmación antes de pasar un objeto a otra tarea de la orden](img/orden-mover.png)
@@ -42,6 +52,35 @@ Cada línea abre el objeto en su sitio. En órdenes grandes puede tardar; se ve 
 El informe no cambia nada ni impide liberar. Al pulsar «Liberar orden…» te recuerda qué encontró, si no la has comprobado o si ha cambiado desde entonces.
 
 Lo que falta se busca por los nombres escritos en el código, así que puede dejarse algo: nombres compuestos al ejecutar, o lo que usan los objetos sin código, como el dominio de un elemento de datos. También puede avisar de algo que solo se nombra en un texto. Mira como mucho 200 nombres por orden. No sabe si un objeto existe ya en el sistema de destino.
+
+## Revisar los cambios
+
+![Los cambios de una orden, con un comentario](img/revisar-orden.png)
+
+«Revisar los cambios» junta en una página todo lo que cambia la orden: cada parte de cada objeto, comparada con la última versión que había antes de ella. Si la orden está liberada se compara lo que dejó ella, no lo que hay ahora. Puedes anotar comentarios junto a cada cambio y copiarlos todos para enviarlos. Se guardan solo en tu equipo: SAP no los ve, ni tus compañeros.
+
+Lo que no tiene código, como un dominio, se nombra al final sin diferencias. SAP guarda versiones al liberar, así que un objeto cambiado en dos órdenes abiertas enseña los cambios de las dos.
+
+## Comparar con otro sistema
+
+![Un paquete comparado con el mismo en otro sistema](img/comparar-sistemas.png)
+
+«Comparar con otro sistema…», en una orden o en el menú de un paquete, dice qué objetos son distintos, cuáles no están en el otro sistema y, en un paquete, cuáles están solo allí. Al desplegar uno se ven sus diferencias. Hay que estar conectado a los dos. Solo lee, así que también sirve con uno productivo.
+
+Se compara el código activo o guardado y la definición de tablas, dominios y elementos de datos. Lo demás sale como «Sin comparar». En paquetes grandes tarda y se puede parar.
+
+## Repositorios de Git
+
+![Los repositorios de Git vinculados a un sistema](img/git.png)
+
+«Repositorios de Git», en la paleta, reúne los de abapGit y gCTS del sistema:
+
+- **abapGit**: vincular un repositorio a un paquete, ver qué ha cambiado en SAP y subir lo que elijas con su mensaje, traer lo que hay en Git, cambiar de rama o crearla y desvincular. El sistema necesita la parte de abapGit para ADT, que en SAP BTP viene incluida; el informe `ZABAPGIT` suelto no basta.
+- **gCTS**: traer, cambiar de rama, subir lo que hay en una orden y ver el historial. Los repositorios se crean y configuran en SAP.
+
+Traer de Git sobrescribe lo que haya en SAP: se avisa y se pide confirmación. Antes de subir se vuelve a leer lo que hay, por si ha cambiado.
+
+El usuario y la contraseña o token de un repositorio privado se piden aquí, van a SAP, que es quien entra en Git, y se olvidan al cerrar el programa. gCTS usa los que tenga guardados SAP.
 
 ## Liberar
 

@@ -53,3 +53,16 @@ Se hace objeto a objeto. SAP puede negarse, por ejemplo si otra persona lo está
 Para escribir, el IDE crea una clase temporal en `$TMP`, la ejecuta y la borra. Después vuelve a leer los textos y avisa si algo no ha quedado como se pidió, si ha cambiado otro texto o si la clase no se ha podido borrar. Un texto se puede cambiar, pero no dejar vacío.
 
 **Lo demás se traduce en SAP**: descripciones, campos con texto propio y sistemas sin XCO. «Traducir en SAP» abre `SE11`, `SE24`, `SE38`, `SE91` o `SE93` con el objeto puesto, o `SE63` para lo demás; al volver, «Actualizar».
+
+## Documentación técnica de un paquete
+
+![Los objetos de un paquete por tipos, con los campos de una tabla](img/documentacion.png)
+
+«Documentación técnica», en el menú de un paquete o en la paleta, lee su código y el de sus subpaquetes y reúne:
+
+- Los servicios, con su versión y lo que exponen, y las operaciones y acciones de cada comportamiento RAP.
+- Los campos y asociaciones de tablas, estructuras y vistas CDS.
+- Los métodos públicos y los módulos de función, con sus parámetros, sus excepciones y su comentario ABAP Doc (`"!`).
+- Las tablas y vistas que usa el paquete, y qué objetos las usan.
+
+«Guardar como Markdown…» lo escribe en un fichero para una wiki o un repositorio. Solo cuenta lo que dice el código: no explica para qué sirve. Los datos de las tablas no se leen.

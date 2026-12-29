@@ -28,30 +28,44 @@ Con el programa parado, clic derecho en una variable y «Parar cuando cambie». 
 
 La variable tiene que verse donde el programa está parado. Estos puntos salen en la lista de puntos de ruptura y desaparecen al terminar el programa.
 
-## Volcados
+### Depurar a otro usuario
 
-![Lista de volcados, con su fecha, usuario, error y programa](img/volcados.png)
+Para peticiones de OData, RFC o procesos de fondo que van con otro usuario: «Depurar a otro usuario…», en la paleta o con clic derecho en el depurador del sistema. Mientras esté puesto, en la lista sale su nombre y lo tuyo no se para. Para volver, repítelo con el campo vacío.
 
-«Volcados (ST22)», en la paleta, en la vista *Ejecución y depuración* o con `Ctrl+Alt+D`, enseña los errores que han detenido un programa. Salen los tuyos de las últimas 24 horas; se puede poner otro usuario, un asterisco para ver los de todos, o elegir la última hora o todo lo que guarda SAP. Se cargan de 50 en 50, y el filtro busca entre los ya cargados.
+Todo lo que ejecute esa persona se queda parado hasta que continúes: avísala antes. SAP decide si tienes permiso para hacerlo.
 
-![Un volcado: descripción, análisis, código con la línea que falló y pila de llamadas](img/volcado.png)
+## Puntos de registro
 
-Al abrir uno se ve qué ha pasado, el código con la línea que falló y la pila de llamadas. «Ir a la línea del error» abre el programa en esa línea, y cada nivel de la pila abre la suya. El nombre del programa y el de la excepción también se abren.
+![Los datos de un punto de registro: qué se guarda, la condición, el usuario y cuánto dura](img/punto-registro.png)
 
-**Puntos de ruptura.** Se ponen y se quitan sin abrir el código: el de la línea del error, con el botón de arriba; los demás, pulsando el número de línea del código o el círculo de cada nivel de la pila. Son los mismos que se ven en el editor. Al poner el primero se enciende el depurador, y basta con repetir lo que falló para que se pare ahí. En un sistema productivo avisa antes. Con doble clic en una línea se abre en el editor.
+Guardan un valor cada vez que se pasa por una línea, sin parar el programa ni cambiar el código. Con el cursor en la línea, «Poner un punto de registro…», en la paleta. Se elige qué guardar (el valor de una expresión, varios campos o la pila de llamadas), una condición, de qué usuario y durante cuánto tiempo.
 
-Debajo está el volcado completo por capítulos: variables, campos del sistema, entorno… Consultarlos no cambia nada en SAP, así que también vale en sistemas productivos.
+«Puntos de registro», en la vista *Análisis de errores*, enseña los que hay, cuántas veces se ha pasado y los valores guardados. El código tiene que estar guardado y activo. En los sistemas productivos se ven, pero no se ponen ni se quitan.
 
-- Se abre el código activo de ahora: si ha cambiado desde el error, la línea puede no ser la misma.
-- Los textos salen en el idioma en el que los da SAP.
-- Los sistemas antiguos, como 7.50, solo dan el resumen; el resto está en la transacción `ST22`.
-- Algunas partes, como ciertos includes, llegan sin una dirección exacta: se abre el objeto por su nombre, y no se puede poner el punto de ruptura desde el volcado.
+## Ejecutar funciones y métodos
+
+![El formulario de un módulo de función, con una tabla de entrada y su resultado](img/ejecutar-funcion.png)
+
+Con un módulo de función o una clase abiertos, `F9` enseña un formulario con sus parámetros, como `SE37` y `SE24`. También está en la paleta, «Ejecutar módulo de función o método…», y en la vista *Análisis de errores*. En una clase se elige el método; si no es estático, se piden también los datos para crear la instancia. Una clase de consola se sigue ejecutando como siempre: para sus métodos, usa la paleta.
+
+- Los valores simples se escriben tal cual: `20261231` para una fecha, punto en los decimales y `X` para verdadero. Lo que se deja vacío y es opcional no se envía.
+- Las estructuras se rellenan campo a campo, y las tablas, por filas con «Añadir fila». Cada campo lleva su descripción si es del diccionario. Lo que se deja vacío va con su valor inicial.
+- En una tabla se pueden pegar varias celdas copiadas de una hoja de cálculo: se reparten desde donde está el cursor y se añaden las filas que falten.
+- Una estructura o una tabla dentro de otra se abre con «Rellenar».
+- Los números y las fechas se comprueban antes de ejecutar. Los campos de bytes se escriben en hexadecimal.
+- Si no se pueden leer los campos de un tipo, el formulario lo dice y se escribe en JSON, con las fechas como `2026-12-31`.
+- A la derecha está el tipo de cada parámetro. No se puede cambiar, salvo que en el código sea genérico, como `ANY TABLE`: entonces hay que decir cuál usar.
+- El resultado enseña cada valor devuelto, con las tablas en filas, o la excepción y su mensaje. Una tabla o una estructura dentro de otra se abre pulsándola.
+
+**Se ejecuta de verdad.** Al terminar se deshacen los cambios pendientes, salvo que marques «Guardar los cambios al terminar», que siempre pide confirmación. Lo que el propio código guarde, envíe o borre por su cuenta no se puede deshacer. En los sistemas productivos no se puede ejecutar.
+
+SAP no ofrece un servicio para esto: el IDE crea una clase temporal en `$TMP`, la ejecuta y la borra. Si no la puede borrar, dice su nombre. Los puntos de ruptura que tengas puestos paran también aquí.
 
 ## Programas y transacciones
 
 Se abren en una pestaña con SAP GUI para HTML (nodo SICF `/sap/bc/gui/sap/its/webgui`). Si rellenas la entrada de SAP Logon del sistema, también en SAP GUI para Windows. BTP ABAP Environment no tiene transacciones ni programas: allí se ejecutan clases.
 
-`Ctrl+Alt+T` ejecuta una transacción por su código o su descripción. «Transacciones por tarea», en la paleta o en el botón de lista de «Ejecución y depuración», abre una página con las más usadas agrupadas por lo que quieres hacer: tablas, parametrización, errores, jobs, IDocs, permisos, transportes…
+`Ctrl+Alt+T` ejecuta una transacción por su código o su descripción. Las que sirven para buscar errores están además en la vista [Análisis de errores](errores.md). «Transacciones por tarea», en la paleta o en el botón de lista de «Ejecución y depuración», abre una página con las más usadas agrupadas por lo que quieres hacer: tablas, parametrización, errores, jobs, IDocs, permisos, transportes…
 
 ![Las transacciones agrupadas por tarea, con una favorita](img/transacciones.png)
 

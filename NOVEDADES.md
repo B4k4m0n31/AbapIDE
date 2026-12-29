@@ -1,5 +1,11 @@
 # Novedades
 
+## 0.1.15
+
+**Correcciones**
+
+- Si se abría el programa dos veces en el mismo instante justo después de actualizarlo, una de ellas podía quedarse parada con un error.
+
 ## 0.1.14
 
 **Novedades**

@@ -8,6 +8,26 @@
 
 Al poner el primer punto de ruptura se enciende el depurador del sistema. Se para cualquier proceso de tu usuario que pase por él: clases, tests, programas, transacciones o llamadas OData. Muestra pila, variables, tablas internas y expresiones vigiladas; permite condiciones y cambiar valores. Solo una herramienta por usuario puede escuchar a la vez: si Eclipse está depurando, uno de los dos se detiene.
 
+### Parar sin saber la línea
+
+![El programa parado en un COMMIT WORK, con el motivo a la izquierda](img/depurador-parar.png)
+
+«Parar cuando ocurra algo…», bajo los puntos de ruptura o en la paleta, detiene el programa allí donde pase:
+
+- **Una excepción**: al lanzarse, aunque el programa la capture después. Sirve para encontrar de dónde sale un error.
+- **Una instrucción**, como `COMMIT WORK` o `CALL FUNCTION`. La lista la da el sistema.
+- **Un mensaje** de una clase de mensajes, de cualquier tipo o solo de uno.
+
+Quedan en la misma lista que los demás, con las mismas opciones menos la condición. Al parar se abre la línea y, si SAP lo dice, aparece el motivo. Una instrucción muy común, como `SELECT`, para continuamente: desactívala cuando no la necesites.
+
+### Parar cuando cambie una variable
+
+![El programa parado porque ha cambiado LV_COUNT, con el valor de antes y el de ahora](img/depurador-variable.png)
+
+Con el programa parado, clic derecho en una variable y «Parar cuando cambie». Al continuar se detiene en la instrucción siguiente al cambio y dice el valor de antes y el de ahora. También está en «Parar cuando ocurra algo…», donde puedes escribir el nombre y una condición.
+
+La variable tiene que verse donde el programa está parado. Estos puntos salen en la lista de puntos de ruptura y desaparecen al terminar el programa.
+
 ## Volcados
 
 ![Lista de volcados, con su fecha, usuario, error y programa](img/volcados.png)

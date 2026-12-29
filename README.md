@@ -23,8 +23,8 @@ Los detalles, en [Empezar](docs/empezar.md).
 | [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma; borrar y cambiar de paquete |
 | [Datos y consola SQL](docs/datos.md) | Ver tablas y vistas al estilo de `SE16N`, con ayudas de búsqueda y variantes, o con SQL |
 | [Calidad](docs/calidad.md) | Tests unitarios, ATC, correcciones rápidas y abaplint |
-| [Ejecutar y depurar](docs/depurador.md) | Depurador, volcados de `ST22`, clases de consola, programas y transacciones por tarea |
-| [Órdenes de transporte](docs/transportes.md) | Consultar, repartir, comprobar y liberar |
+| [Ejecutar y depurar](docs/depurador.md) | Depurador, parar en excepciones, mensajes o al cambiar una variable, volcados de `ST22`, clases de consola, programas y transacciones por tarea |
+| [Órdenes de transporte](docs/transportes.md) | Consultar, repartir, comprobar, mover y quitar objetos, ver registros, liberar y borrar |
 | [RAP y OData](docs/rap-odata.md) | Generar, publicar y probar servicios; mapa del objeto; métodos de los comportamientos; control de acceso de las vistas CDS |
 | [Fiori](docs/fiori.md) | Crear, editar, ver y desplegar aplicaciones Fiori y SAPUI5 |
 | [Claude Code](docs/claude-code.md) | Pedir cambios a Claude, siempre con un plan que apruebas tú |

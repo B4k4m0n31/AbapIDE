@@ -1,5 +1,16 @@
 # Novedades
 
+## 0.1.16
+
+**Novedades**
+
+- El depurador puede parar sin que marques una línea: cuando se lanza una excepción, se ejecuta una instrucción (como `COMMIT WORK`) o sale un mensaje concreto. Sirve para encontrar de dónde viene un error.
+- El depurador también puede parar cuando cambia una variable, y dice qué valor tenía antes y cuál tiene ahora. Se puede poner una condición.
+- Pasar un objeto de una orden de transporte a otra, o entre tareas de la misma, si el sistema lo permite.
+- Quitar un objeto de una orden de transporte sin borrarlo ni cambiarlo, si el sistema lo permite.
+- Borrar órdenes y tareas que no tienen objetos.
+- Ver los registros de una orden: qué se ha hecho con ella y cómo ha ido su transporte.
+
 ## 0.1.15
 
 **Correcciones**

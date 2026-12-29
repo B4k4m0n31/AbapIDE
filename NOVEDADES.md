@@ -1,5 +1,43 @@
 # Novedades
 
+## 0.1.18
+
+**Novedades**
+
+- ATC pendientes: lo que hay por corregir en el sistema, por objeto, mensaje o responsable, con las correcciones que propone SAP y la opción de volver a comprobar.
+- Dos editores a la vez: una clase y sus tests, o una vista CDS y su comportamiento, uno al lado del otro.
+- Guardar el código de un paquete para leerlo y buscar en él sin conexión. Se guarda cifrado en el equipo.
+- Crear y editar tipos de tabla, objetos de bloqueo y ayudas de búsqueda con un formulario.
+- Escribir los textos largos de los mensajes.
+- Traducir también descripciones, campos con texto propio y objetos locales, y en sistemas antiguos.
+- Registrar servicios de SAP Gateway sin abrir su transacción.
+- Ver los proyectos de SEGW, con su modelo, y saltar al código de cada operación.
+- Generar un objeto RAP completo a partir de varias tablas: cabecera, posiciones y subposiciones. Todo el código se ve antes de crearlo.
+- Crear desde el mapa del objeto RAP lo que sus avisos dicen que falta.
+- Añadir borradores a un objeto RAP que ya existe.
+- Eventos de negocio: declararlos, lanzarlos al guardar y crear la clase que los recibe.
+- Ampliar vistas, tablas, comportamientos y servicios de SAP o de otro equipo sin modificarlos.
+- Dar acceso a un servicio en ABAP Cloud: aplicación IAM, catálogo de negocio y su publicación.
+- Añadir a las aplicaciones Fiori columnas, secciones, botones y código propios, y elegir qué se abre al pulsar una fila.
+- Textos de una aplicación Fiori en una tabla, con todos sus idiomas y lo que falta por traducir.
+- Diseñar vistas SAPUI5 arrastrando controles y cambiando sus propiedades.
+- Tarjetas de enlaces, con varias vistas y con indicador en las páginas de resumen.
+- Adaptar aplicaciones de SAP sin modificarlas, eligiendo el control en la vista previa.
+- Vista previa de las aplicaciones Fiori con datos simulados, sin conexión con SAP, y en tamaño de móvil o tableta, otros idiomas y otros temas.
+- Revisar y completar el código JavaScript y TypeScript de SAPUI5, con lo que está obsoleto y lo que falta de accesibilidad.
+- Crear y ejecutar pruebas de aplicaciones Fiori, unitarias y de pantalla, y ver qué falla.
+- Claude Code puede pedir permiso para ejecutar tests, pasar el ATC, revisar una orden o estudiar un volcado. Eliges qué permites y ves lo que recibe.
+- Las conversaciones con Claude Code se guardan cifradas en tu equipo, para verlas, continuarlas o borrarlas.
+- Al desplegar una aplicación Fiori, elegir qué ficheros suben y compilarla, también con TypeScript, sin instalar nada.
+- Definir cómo se abre una aplicación desde el launchpad y comprobar si ya está en el sistema. Los destinos se eligen de una lista.
+- Preparar, empaquetar y desplegar aplicaciones Fiori en SAP BTP, con las herramientas de SAP.
+- Crear proyectos CAP, ponerlos en marcha y hacer una aplicación Fiori sobre ellos.
+
+**Arreglos**
+
+- Pulsar una pestaña con la rueda del ratón la cierra.
+- Al buscar un objeto, si varios se llaman igual se ve el tipo de cada uno.
+
 ## 0.1.17
 
 **Novedades**

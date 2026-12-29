@@ -5,6 +5,7 @@
 ![Un servicio OData V4 publicado y el resultado de una petición GET](img/odata.png)
 
 - **Generar aplicación desde una tabla:** usa el generador RAP de SAP (CDS, comportamiento, proyección, servicio) y publica el resultado.
+- **Generar desde varias tablas:** cabecera, posiciones y lo que cuelgue de ellas, en un solo objeto. Está [más abajo](#generar-un-objeto-desde-varias-tablas).
 - **Crear OData desde una vista CDS:** crea la definición y el enlace de servicio, los activa y los publica, en V2 o V4.
 - **Probador:** al abrir un enlace de servicio puedes publicarlo o retirarlo, lanzar GET, POST, PATCH, PUT y DELETE (gestiona el token CSRF y propone el cuerpo a partir de `$metadata`) y abrir la vista previa de Fiori Elements. Lo que ayuda a escribir, guardar y comprobar peticiones está en el apartado siguiente.
 
@@ -64,7 +65,19 @@ Si no aparece nada, lo normal es que el propio programa haya rechazado la petici
 
 El comando **Servicios de SAP Gateway: ver y registrar** enseña los servicios V2 y si están registrados, activos y con alias de sistema. Desde cada uno se abre su clase o el probador.
 
-Registrarlos se hace en SAP: «Registrar en SAP…» copia el nombre y abre la transacción. «Administrar en SAP…» lleva también a la de OData V4, a la de servicios HTTP y a la de vaciar la memoria de modelos. Los servicios que se crean aquí con un enlace no lo necesitan: se publican con su botón.
+**Registrar un servicio.** «Registrar…» pide el alias de sistema y el paquete, y si se transporta, la orden. Antes de hacerlo enseña qué va a pasar. SAP no ofrece este paso por ADT, así que el IDE crea una clase temporal, la ejecuta y la borra; después comprueba que el servicio aparece registrado. Si no se puede (por permisos, por la versión o porque tu mandante apunta los ajustes en una orden), lo dice y ofrece abrir la transacción con el nombre copiado.
+
+«Administrar en SAP…» lleva a las transacciones de OData V2 y V4, a la de servicios HTTP y a la de vaciar la memoria de modelos. Los servicios que se crean aquí con un enlace no hay que registrarlos: se publican con su botón. Los grupos de OData V4 se publican en SAP.
+
+## Proyectos de SEGW
+
+![Un proyecto de SEGW con sus conjuntos, sus funciones y las propiedades de una entidad](img/segw.png)
+
+**Proyectos de SEGW: ver el modelo y su código** enseña los proyectos clásicos del constructor de servicios: entidades con sus propiedades y navegaciones, conjuntos, funciones y clases.
+
+- «Código propio» dice qué operaciones de cada conjunto están programadas. Al pulsar una se abre la clase en ese método.
+- Los botones de arriba abren las clases. Se programa en las dos primeras: las generadas se pierden al volver a generar el proyecto.
+- El modelo es de solo lectura. Para cambiarlo y generar las clases, «Abrir SEGW en SAP».
 
 ## Mapa del objeto
 
@@ -89,7 +102,73 @@ Avisa de lo que falta o está a medias:
 | Sin campos de pantalla | Ni la vista ni una extensión de metadatos dicen qué campos se ven |
 | Ningún servicio la ofrece, no se encuentra su enlace, sin publicar | Lo que falta para poder usarla desde fuera |
 
+Debajo de la pieza sale un botón para crear lo que falta: el control de acceso, los campos de pantalla, el servicio (con las entidades hijas), el comportamiento de la proyección o los métodos. Los campos de pantalla y el comportamiento se enseñan antes de crearlos, y puedes cambiar el código.
+
+![El mapa con los botones para crear lo que falta](img/mapa-crear.png)
+
 Un aviso no siempre es un error: una proyección puede ser solo de consulta a propósito. Si algo no se puede leer, por ejemplo por permisos, el mapa lo dice arriba y sale incompleto.
+
+## Generar un objeto desde varias tablas
+
+![Elegir la tabla de cabecera y sus tablas hijas](img/rap-varias-tablas.png)
+
+«Generar objeto RAP desde varias tablas…», en la paleta y en la vista «RAP y OData», crea un objeto de negocio entero a partir de tus tablas. No usa el generador de SAP, así que vale para sistemas que no lo tienen, desde ABAP 7.55.
+
+1. Elige la tabla de la cabecera y añade las que cuelgan de ella: posiciones, subposiciones…
+2. Pon nombre a cada una. Las tablas se unen por los campos clave de la de arriba, que la hija tiene que llevar también. Si no los tiene, lo dice y no te deja seguir.
+3. **«Ver los objetos»** enseña el código de todo: vistas, comportamiento, clase, proyecciones, campos de pantalla y servicio. Todavía no hay nada en SAP y puedes cambiar lo que quieras.
+4. **«Crear en SAP…»** pide confirmación y la orden de transporte, los crea y los activa a la vez. Si quieres, crea también el enlace del servicio y lo publica.
+
+![El código de todos los objetos, antes de crearlos](img/rap-objetos.png)
+
+- **Con borradores:** añade sus tablas y sus acciones. La cabecera necesita un campo de tipo `ABP_LASTCHANGE_TSTMPL`.
+- Los campos de usuario y fecha con los tipos de SAP (`ABP_CREATION_USER` y parecidos) y las claves UUID se rellenan solos.
+- Si un nombre ya existe no crea nada. Si algo falla a mitad, dice en cuál: corrige su código ahí mismo y vuelve a pulsar.
+- Las autorizaciones quedan por escribir: el método está creado, vacío, en la clase.
+
+## Añadir borradores a un objeto que ya existe
+
+«Añadir borradores al objeto RAP…», desde el comportamiento base o su clase. Un borrador guarda lo que el usuario escribe antes de confirmarlo.
+
+Propone una tabla de borradores por entidad, con los campos y tipos de sus vistas, y pregunta qué campo lleva la hora del último cambio. Cuando las confirmas, las crea y escribe en el comportamiento y en su proyección lo que hace falta. **Esos cambios quedan sin guardar** para que los revises. Si un campo se calcula, su tipo no se puede saber: sale como comentario y lo escribes tú.
+
+Solo en comportamientos gestionados (`managed`).
+
+## Eventos de negocio
+
+![Un evento, quién lo lanza y quién lo recibe](img/rap-eventos.png)
+
+Con un evento, un objeto avisa de que algo ha pasado («pedido creado») y otras clases reaccionan sin que él las conozca. «Eventos de negocio del objeto RAP» enseña los que declara, si su clase los lanza y qué clases los reciben. Hace falta ABAP 7.57 o ABAP Cloud.
+
+- **Declarar un evento:** lo escribe en la definición. Puede llevar datos: con sus campos se crea la entidad que los describe.
+- **Lanzarlo al guardar:** escribe el código en la clase del comportamiento, al crear, al modificar o al borrar.
+- **Crear clase que lo recibe:** una clase con un método vacío por evento.
+
+Lo que se escribe en objetos que ya existen queda sin guardar. Enviar los eventos a otros sistemas se configura en SAP.
+
+## Ampliar objetos de SAP o de otro equipo
+
+«Ampliar un objeto de SAP o de otro equipo…» añade cosas sin modificar el original:
+
+| Qué | Para qué |
+|---|---|
+| Vista CDS o su proyección | Más campos |
+| Tabla o estructura | Campos propios, que empiezan por `ZZ` |
+| Comportamiento RAP | Acciones, validaciones y determinaciones. Crea también su clase |
+| Definición de servicio | Exponer más vistas |
+
+Lee primero el original y avisa si su dueño no lo ha abierto a ampliaciones, porque entonces SAP no lo activará. Dice también si SAP lo ofrece como interfaz estable. El código se enseña antes de crearlo.
+
+## Aplicaciones IAM y catálogos
+
+![Una aplicación IAM con su servicio, publicada](img/iam.png)
+
+En ABAP Cloud nadie puede usar un servicio hasta que una aplicación IAM lo incluye, un catálogo de negocio incluye la aplicación y un administrador pone el catálogo en un rol. «Aplicaciones IAM y catálogos (ABAP Cloud)» hace las dos primeras partes.
+
+- **Dar acceso a un servicio:** eliges el enlace y crea la aplicación, le añade el servicio, la pone en el catálogo (lo crea si no existe) y publica los dos en ese sistema. Cada paso dice cómo ha ido.
+- También puedes ver las que hay, añadir un servicio, ponerlas en otro catálogo o publicarlas por separado.
+
+Publicar puede tardar: si SAP no lo da por hecho, lo dice. El rol lo cambia un administrador desde sus propias aplicaciones.
 
 ## Métodos de un comportamiento
 

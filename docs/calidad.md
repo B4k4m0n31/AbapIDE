@@ -40,6 +40,20 @@ Todo queda sin guardar. Los datos de entrada y los valores esperados hay que rel
 
 El escudo que hay junto a un hallazgo pide que no se tenga en cuenta. Eliges el motivo, lo explicas, dices quién la aprueba y si vale solo para ese hallazgo o para el mismo mensaje en todo el objeto o el paquete. El hallazgo sigue saliendo, marcado «Con exención», hasta que alguien la apruebe en SAP: aquí no se aprueban. Si la variante o el sistema no admiten exenciones, sale el motivo que da SAP.
 
+## ATC pendientes del sistema
+
+![Los hallazgos por corregir de la última comprobación, agrupados por objeto](img/atc-pendientes.png)
+
+«ATC pendientes», en la vista *Análisis de errores* y en la paleta, enseña lo que las ejecuciones de ATC guardadas en SAP dicen que hay que corregir. Primero sale el resultado activo, si el sistema tiene uno; en la lista se elige otra ejecución de los últimos 90 días. Si no hay ninguna, «Comprobar un paquete…» hace una en ese momento.
+
+Se agrupa por objeto, mensaje, paquete o responsable, y se filtra por prioridad o para ver solo lo tuyo. Para corregir:
+
+- La **bombilla** abre el código en el hallazgo y enseña las correcciones que propone SAP.
+- **«Aplicar correcciones de SAP»** hace todas las de un objeto en las que SAP propone una sola cosa. Quedan sin guardar, para revisarlas.
+- El **libro** abre la explicación de SAP, y el **escudo** pide una exención.
+- **«Pedir ayuda a Claude»** deja escrito el encargo en la consola de Claude Code, si el sistema la tiene activada. Lo envías tú, y Claude solo propone un plan que tienes que aprobar.
+- **«Volver a comprobar»** repite ATC en ese objeto y quita lo que ya está bien. Mira el código activo: guarda y activa antes.
+
 ## Compatibilidad con ABAP Cloud
 
 ![Los usos de un paquete que no valen en ABAP Cloud, con su sustituta](img/abap-cloud.png)

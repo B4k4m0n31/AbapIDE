@@ -2,7 +2,7 @@
 
 [← Índice](../README.md)
 
-El explorador muestra los paquetes y sus objetos; los objetos se abren en pestañas, como en VSCode. El código se comprueba y se completa contra SAP mientras escribes. Se pueden crear clases, interfaces, programas, includes, grupos y módulos de función, tablas, dominios, elementos de datos, clases de mensajes, vistas CDS, controles de acceso CDS, extensiones de metadatos, comportamientos RAP y definiciones de servicio.
+El explorador muestra los paquetes y sus objetos; los objetos se abren en pestañas, como en VSCode. El código se comprueba y se completa contra SAP mientras escribes. Se pueden crear clases, interfaces, programas, includes, grupos y módulos de función, tablas, dominios, elementos de datos, tipos de tabla, objetos de bloqueo, ayudas de búsqueda, clases de mensajes, vistas CDS, controles de acceso CDS, extensiones de metadatos, comportamientos RAP y definiciones de servicio.
 
 ## Órdenes y atajos
 
@@ -42,9 +42,31 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Extraer método | `Mayús+Alt+M` |
 | Insertar snippet | `Ctrl+Mayús+J` |
 | Elementos de texto | `Ctrl+Alt+L` |
+| Dividir el editor o volver a uno solo | `Ctrl+Alt+V` |
+| Abrir al lado sus tests o su comportamiento | `Ctrl+Alt+B` |
 | Ayuda ABAP | `F1` |
 | Nuevo objeto | `Ctrl+N` |
 | Paleta con todas las órdenes | `Ctrl+Mayús+P` |
+
+## Dos editores a la vez
+
+![Una vista CDS y su comportamiento, uno al lado del otro](img/dos-editores.png)
+
+- `Ctrl+Alt+B` abre al lado lo que va junto: los tests de una clase, o el comportamiento de una vista CDS y al revés.
+- `Ctrl+Alt+V` divide el editor con el mismo fichero en los dos lados. Otra vez, vuelve a uno.
+- «Abrir al lado», con el botón derecho en una pestaña, pone ese objeto en el segundo editor.
+
+Las órdenes, los botones y lo que abras van al editor en el que estás, que se distingue por su línea azul. La barra del medio cambia el ancho. Los formularios y las páginas ocupan todo el espacio y no se ponen al lado. Al cerrar el programa no se recuerda la división.
+
+## Consultar código sin conexión
+
+![Código de un paquete guardado en el equipo, con una búsqueda](img/sin-conexion.png)
+
+Con el botón derecho en un paquete, «Guardar para consultar sin conexión…» descarga su código y el de sus subpaquetes. Después, sin conectar, «Código guardado en este equipo» (botón derecho en el sistema) deja leerlo y buscar en él por nombre o por texto.
+
+- Es una copia de solo lectura, y dice de qué día es. «Descargar otra vez» la pone al día; si se para a medias, se queda la anterior.
+- Solo se guarda lo que tú descargues, cifrado para tu usuario de Windows. Se borra con su botón o al quitar el sistema.
+- No incluye lo que no tiene código, como dominios o clases de mensajes, y no se puede ir a la definición ni comprobar.
 
 ## Buscar en el código de un paquete
 

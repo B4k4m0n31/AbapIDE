@@ -34,6 +34,8 @@ Para peticiones de OData, RFC o procesos de fondo que van con otro usuario: «De
 
 Todo lo que ejecute esa persona se queda parado hasta que continúes: avísala antes. SAP decide si tienes permiso para hacerlo.
 
+Si depuras en dos sistemas y se para un programa en cada uno, se ve primero el que se paró antes. El otro espera, con un aviso, y aparece cuando el primero sigue.
+
 ## Puntos de registro
 
 ![Los datos de un punto de registro: qué se guarda, la condición, el usuario y cuánto dura](img/punto-registro.png)

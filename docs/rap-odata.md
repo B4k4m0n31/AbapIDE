@@ -19,6 +19,26 @@ Escribe la petición arriba o monta una con los botones de debajo. Los puntos qu
 
 «Construir la consulta» enseña los campos del servicio para elegir condiciones, qué campos y asociaciones se traen, el orden y cuántas filas. En V4 también agrupa y calcula sumas, medias, mínimos y máximos. La ruta se escribe sola arriba, donde se puede retocar; lo que cambies a mano no vuelve al formulario.
 
+### Exportar a Postman, Insomnia u OpenAPI
+
+![Elegir el programa y qué se incluye al exportar](img/odata-exportar.png)
+
+«Exportar…» guarda el servicio en un fichero. Para **Postman** o **Insomnia** se importa en el programa, para seguir allí o dárselo a otro equipo. Lleva una petición por cada operación de cada entidad, sus asociaciones, las acciones y funciones, y las peticiones que hayas guardado, también con tus variables.
+
+- El **usuario y la contraseña no se incluyen nunca**: se escriben en las variables `user` y `password` del programa. Solo sirven los sistemas con usuario y contraseña.
+- Se puede quitar la dirección del sistema, las peticiones que cambian datos y los valores de tus variables.
+- El token CSRF que pide SAP para escribir se busca solo.
+- Las comprobaciones guardadas y los valores que se guardan de la respuesta pasan a Postman. Insomnia no los recibe.
+- Los cuerpos y los parámetros llevan valores de ejemplo: cámbialos antes de enviar. Las claves de cada registro son variables.
+
+La **descripción OpenAPI** es un fichero JSON (versión 3.0) con las entidades, sus campos y todas las operaciones del servicio. Sirve para documentarlo, generar código que lo llame o darlo de alta en un gestor de API. No lleva tus peticiones guardadas ni tus variables, y se puede quitar la dirección del sistema y lo que cambia datos.
+
+### Encadenar peticiones
+
+![Guardar un valor de la respuesta para usarlo en otra petición](img/odata-valores.png)
+
+«Guardar valores», debajo de la petición, toma campos de la respuesta y los deja en variables: por ejemplo, el número del pedido que se acaba de crear. En la siguiente petición se escribe `{{variable}}` en la ruta o en el cuerpo. El valor es el del primer registro y se vuelve a tomar cada vez que envías. Si la respuesta no lo trae, se avisa y la variable queda como estaba. Al guardar la petición se guarda también qué valores toma.
+
 ### Acciones y funciones
 
 «Acciones y funciones…» lista las del servicio, pide el registro y los datos que necesitan y deja la petición escrita. No se envía hasta que pulsas «Enviar».
@@ -155,7 +175,7 @@ Lo que se escribe en objetos que ya existen queda sin guardar. Enviar los evento
 | Vista CDS o su proyección | Más campos |
 | Tabla o estructura | Campos propios, que empiezan por `ZZ` |
 | Comportamiento RAP | Acciones, validaciones y determinaciones. Crea también su clase |
-| Definición de servicio | Exponer más vistas |
+| Definición de servicio | Exponer más vistas, con nombres que empiezan por `ZZ` |
 
 Lee primero el original y avisa si su dueño no lo ha abierto a ampliaciones, porque entonces SAP no lo activará. Dice también si SAP lo ofrece como interfaz estable. El código se enseña antes de crearlo.
 
@@ -226,7 +246,7 @@ Se usa lo que está activo en SAP y con tus autorizaciones. Lo ejecuta una clase
 
 - **Qué se comprueba**: el control de acceso de cada vista y los `AUTHORITY-CHECK` del comportamiento. Avisa de las vistas que enseñan todas las filas y de los comportamientos que cambian datos sin comprobar nada.
 - **Qué roles lo dan** y si el usuario que escribas los tiene. Se leen los roles PFCG; los niveles de organización y los perfiles sueltos, como `SAP_ALL`, no se miran.
-- **Qué falta para publicarlo en ABAP Cloud**: servicio publicado, aplicación IAM y catálogo de negocio. Los que faltan se crean en Eclipse o en el launchpad.
+- **Qué falta para publicarlo en ABAP Cloud**: servicio publicado, aplicación IAM y catálogo de negocio. Los que faltan se crean en Eclipse o en el launchpad. «Comprobaciones fallidas» lleva a [lo que le ha fallado a ese usuario](autorizaciones.md#comprobaciones-fallidas).
 
 ## Origen de los datos de una vista CDS
 

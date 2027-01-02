@@ -6,6 +6,38 @@
 
 La vista lista tus órdenes abiertas o las de otro usuario y, si lo marcas, también las liberadas; en los sistemas recientes, solo las de las últimas cuatro semanas. Al abrir una se ven sus tareas y objetos, y cada objeto se abre con un clic si tiene editor aquí. Puedes cambiar el dueño de la orden o de una tarea, añadir usuarios y liberar.
 
+## Crear una orden
+
+![El formulario de una orden nueva](img/orden-crear.png)
+
+El botón **+** de la vista, o «Crear una orden de transporte…» en la paleta, crea una orden vacía a tu nombre y la abre. Se pide:
+
+- **Descripción**, de hasta 60 caracteres. Si usas [tareas de Jira](#tareas-de-jira), «De una tarea…» la toma de una.
+- **Clase**: workbench, para programas y demás objetos; customizing, para la configuración; o copias, para llevar objetos a otro sistema, normalmente el de pruebas, sin liberar la orden en la que están. Las dos primeras se crean con una tarea tuya; las de copias no tienen tareas.
+- **Destino**: el sistema al que irá. Se propone el de tus otras órdenes. Si lo dejas vacío, la orden es local y no llega a ningún otro sistema. En las de copias es obligatorio.
+
+### Llenar una orden de copias
+
+![Confirmación antes de incluir en una orden de copias los objetos de otra](img/orden-copias.png)
+
+Una orden de copias se crea vacía. En su página, «Incluir objetos de otra orden…» apunta en ella los de otra, contando los de sus tareas. Vale una orden tuya, también liberada, o el número de una de otra persona, y se puede repetir con varias. La orden de origen y los objetos no cambian. Al liberar, los objetos viajan como estén activos en ese momento.
+
+SAP no lo ofrece por ADT, así que el IDE crea una clase temporal en `$TMP`, la ejecuta y la borra. Después vuelve a leer la orden y dice qué objetos no ha incluido SAP, si falta alguno. Solo puede hacerlo el dueño de la orden de copias, y no funciona en SAP BTP ni en los sistemas productivos.
+
+Al guardar un objeto que pida orden, SAP la ofrece si su destino sirve para ese paquete. En los sistemas antiguos que no permiten crearla así, el IDE lo dice y hay que usar `SE09` o crearla al guardar un objeto. En un sistema productivo no se puede.
+
+## Añadir objetos a mano
+
+![Elegir los objetos que se añaden a una orden](img/orden-anadir.png)
+
+«Añadir objetos…» registra en la orden los que elijas, sin tener que cambiarlos. Se buscan por su nombre y se pueden marcar varios de distintas búsquedas. Van enteros: para llevar solo un método o un módulo de función, cámbialo y guárdalo con esa orden.
+
+- En una orden de workbench, SAP los pone en tu tarea y **quedan bloqueados**: nadie podrá registrarlos en otra orden hasta que se libere. Si otra persona los tiene en la suya, SAP lo rechaza.
+- En una de copias no se bloquean, y viajan como estén activos al liberar.
+- Los objetos locales no se pueden añadir: llévalos antes a un paquete que se transporte. Las órdenes de customizing llevan contenido de tablas, no objetos.
+
+También usa una clase temporal, y no funciona en SAP BTP ni en los sistemas productivos. Al acabar se vuelve a leer la orden y se dice cuáles faltan.
+
 ## Tareas de Jira
 
 ![Una orden con su tarea de Jira y el estado en el que está](img/tareas.png)
@@ -21,6 +53,8 @@ En *Ajustes → Tareas* se dice dónde lleva las tareas tu equipo: Jira en la nu
 ![Confirmación antes de pasar un objeto a otra tarea de la orden](img/orden-mover.png)
 
 Las flechas que hay junto a cada objeto lo pasan a otra tarea de la misma orden o a otra orden abierta. Sale la lista de las tuyas; para una de otra persona, escribe su número. Si la orden elegida tiene varias tareas abiertas, eliges cuál. El objeto no cambia: solo viaja con la otra orden.
+
+Para pasar varios de una vez, usa el botón con las flechas que hay en la cabecera de cada tarea: marcas los objetos y eliges el destino. Se mueven uno a uno, y al final se dice cuáles siguen donde estaban.
 
 Las dos órdenes tienen que ser de la misma clase (workbench o customizing). Después de mover, el IDE vuelve a leer las dos para comprobar que el objeto ha cambiado de sitio. Como al quitar objetos, el botón solo sale si el sistema lo permite.
 

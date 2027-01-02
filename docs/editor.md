@@ -32,6 +32,7 @@ El explorador muestra los paquetes y sus objetos; los objetos se abren en pesta�
 | Depurar: ejecutar hasta el cursor / terminar | `Mayús+F8` / `Mayús+F5` |
 | Vistas de depuración, RAP y OData, Fiori | `Ctrl+Mayús+D` / `R` / `I` |
 | Órdenes de transporte | `Ctrl+Mayús+Y` |
+| Herramientas de desarrollador de una aplicación o página de SAP | `F12` |
 | Ver los datos de la tabla o vista CDS abierta | `F9` |
 | Vista de tablas y consola SQL | `Ctrl+Mayús+T` |
 | Consola SQL (`F9` ejecuta) | `Ctrl+Mayús+Q` |
@@ -79,7 +80,29 @@ Encuentra un texto —una tabla, un literal, una llamada— en todo el código d
 - **Lo que tienes abierto** se busca tal como está en el editor, con los cambios sin guardar.
 - **En `$TMP`** solo mira tus objetos.
 
-El IDE lee los objetos uno a uno, porque la búsqueda propia de SAP no está en todos los sistemas. Un paquete con cientos de objetos puede tardar varios minutos: los resultados salen según llegan, y se puede parar en cualquier momento. Los objetos que no se pueden leer se dicen al final.
+El IDE lee los objetos uno a uno, porque la búsqueda propia de SAP no está en todos los sistemas. En un paquete con cientos de objetos, la primera búsqueda puede tardar varios minutos: los resultados salen según llegan, y se puede parar en cualquier momento. Las siguientes usan lo ya leído durante media hora y tardan un instante. Lo que guardas desde el IDE se vuelve a leer; si otra persona ha cambiado algo, pulsa «Volver a leer». Ese código solo está en memoria: no se guarda en el equipo. Los objetos que no se pueden leer se dicen al final.
+
+### En todo el sistema
+
+![Búsqueda en todo el sistema, con los objetos en los que sale el texto](img/buscar-sistema.png)
+
+«Buscar en el código de todo el sistema…», en la vista de búsqueda o con `Ctrl+Alt+Mayús+F`. Escribe el texto y en qué objetos se busca, por el principio de su nombre: `Z* Y*` por defecto, `ZCL_VENTAS*` para acotar, o `SAPMV45A*` para uno de SAP. En las funciones cuenta el nombre de su grupo.
+
+- SAP mira primero qué objetos tienen el texto, con una clase temporal en `$TMP` que se borra al acabar, y el IDE lee solo esos. Va por trozos de menos de un minuto, y se puede parar entre uno y otro.
+- **Dónde busca:** programas, includes, clases, interfaces, funciones, comportamientos, vistas CDS y sus controles de acceso.
+- La expresión regular la entiende SAP, que en los sistemas antiguos admite menos que el IDE.
+- No funciona en un sistema productivo, porque crea una clase, ni en ABAP Cloud, que no deja leer código desde una clase. Allí se busca por paquetes.
+
+## Dar formato al código
+
+![Elegir el estilo del código y si se aplica al guardar](img/formato.png)
+
+`Mayús+F1` da formato al código abierto. «Formato del código: estilo y al guardar…», en la paleta o en los ajustes, elige cómo:
+
+- **Mayúsculas y minúsculas** y **sangrado**. SAP lo guarda con tu usuario, así que también cambia en Eclipse.
+- **Dar formato al guardar**, en este equipo y por sistema. Se aplica antes de escribir en SAP y se deshace con `Ctrl+Z`. Si SAP no puede dar formato, se guarda como está y se avisa.
+
+Es para ABAP: SAP no da formato a las vistas CDS.
 
 ## Cómo se guarda
 
@@ -94,7 +117,7 @@ Mientras escribes, lo que no has guardado se copia en tu equipo cada segundo. Si
 - Los cambios de un sistema vuelven al conectar con él. Si recuerdas su contraseña, se conecta solo.
 - Si el objeto ya no existe, puedes guardar tu texto en un fichero.
 
-Vale para el código, los formularios, los textos, las traducciones y los ficheros de proyectos Fiori. Si sales y eliges «Salir sin guardar», no se conserva nada.
+Vale para el código, las consultas de la consola SQL, los formularios, los textos, las traducciones y los ficheros de proyectos Fiori. Si sales y eliges «Salir sin guardar», no se conserva nada.
 
 ## Renombrar y extraer método
 

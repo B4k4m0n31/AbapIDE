@@ -14,9 +14,15 @@ Se puede cambiar cada color, poner los comentarios en cursiva y las palabras cla
 
 ![Estilo personalizado, con la muestra y sus colores](img/estilo-propio.png)
 
+**Nombre de cada sistema.** Clic derecho sobre el sistema en el explorador, o en *Ajustes → Clientes y sistemas*, y «Cambiar el nombre…». Pon el que mejor lo identifique, por ejemplo «Aceros · Preproducción»: solo cambia cómo lo ves en el IDE, y ni se desconecta ni pierde la contraseña guardada. Las pestañas que ya tenías abiertas pueden conservar el nombre anterior en su título hasta que las vuelvas a abrir.
+
 **Tipo de sistema.** Se cambia en cada sistema con «Tipo de sistema…». Se explica en [Empezar](empezar.md#tipo-de-sistema).
 
-**Pestañas al arrancar.** Vuelven los objetos abiertos, con el cursor donde estaba, y también las tablas, órdenes, servicios OData, aplicaciones y ficheros de proyectos. Si la contraseña del sistema está recordada, se conecta solo; si no, vuelven al conectar. No se reabren las transacciones, las consolas SQL, las conversaciones con Claude ni el sistema de ejemplo, ni lo que descartas al salir sin guardar. Lo que quedó a medias por un [cierre de golpe](editor.md#si-el-programa-se-cierra-de-golpe) vuelve siempre, aunque quites esta opción. Se quita en *Ajustes → General*.
+**Pestañas al arrancar.** Vuelven los objetos abiertos, con el cursor donde estaba, y también las tablas, las consolas SQL, órdenes, servicios OData, aplicaciones y ficheros de proyectos. Si la contraseña del sistema está recordada, se conecta solo; si no, vuelven al conectar. No se reabren las transacciones, las conversaciones con Claude ni el sistema de ejemplo, ni lo que descartas al salir sin guardar. Lo que quedó a medias por un [cierre de golpe](editor.md#si-el-programa-se-cierra-de-golpe) vuelve siempre, aunque quites esta opción. Se quita en *Ajustes → General*.
+
+**Tarjeta gráfica.** Si la pantalla parpadea, se queda en negro o Windows reinicia el controlador gráfico, quita «Usar la tarjeta gráfica» en *Ajustes → General* y vuelve a abrir el programa. Todo funciona igual, algo menos fluido. Si la tarjeta falla con AbapIDE abierto, se quita solo y te avisa.
+
+**Parones por el programa de seguridad.** Algunos antivirus y programas de protección de empresa revisan el código que AbapIDE prepara mientras funciona, y la ventana se queda parada varios segundos al abrir objetos. Si te pasa, marca «Evitar parones por el programa de seguridad» en *Ajustes → General* y vuelve a abrir el programa. El programa de seguridad sigue protegiendo igual: lo que cambia es que AbapIDE prepara menos código. A cambio, lo que da mucho trabajo va más despacio: revisar un programa de 4.000 líneas pasa de dos décimas a segundo y medio. No lo marques si no notas parones.
 
 ## Atajos de teclado
 

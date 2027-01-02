@@ -19,12 +19,16 @@ Los detalles, en [Empezar](docs/empezar.md).
 
 | Apartado | Para qué |
 |---|---|
-| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; buscar en todo un paquete; renombrar y extraer métodos, atajos, anotaciones CDS, historial de versiones y snippets |
-| [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma; borrar y cambiar de paquete; documentación técnica |
+| [Editor y navegación](docs/editor.md) | Escribir, comprobar, activar y moverse por el código; buscar en un paquete o en todo el sistema; renombrar y extraer métodos, atajos, anotaciones CDS, historial de versiones y snippets |
+| [Diccionario, textos y traducciones](docs/objetos.md) | Tablas, dominios, elementos de datos, elementos de texto, clases de mensajes y textos por idioma; copiar, cambiar de nombre, borrar y cambiar de paquete; documentación técnica |
+| [Ampliaciones y objetos clásicos](docs/ampliaciones.md) | BAdI, user-exits y ampliaciones implícitas de un estándar; pantallas, menús y Smart Forms en SAP |
 | [Datos y consola SQL](docs/datos.md) | Ver tablas y vistas al estilo de `SE16N`, con ayudas de búsqueda y variantes, o con SQL |
 | [Calidad](docs/calidad.md) | Tests unitarios, ATC, correcciones rápidas y abaplint |
 | [Ejecutar y depurar](docs/depurador.md) | Depurador, parar en excepciones, mensajes o al cambiar una variable, ejecutar funciones, métodos y clases de consola, programas y transacciones por tarea |
 | [Análisis de errores](docs/errores.md) | Volcados, errores de SAP Gateway, `SLG1` y mensajes del sistema en una lista, y las transacciones para buscar errores |
+| [Procesos de fondo, IDoc, RFC y workflow](docs/integraciones.md) | Programar un programa y ver su registro y su salida; IDoc con error y llamadas RFC paradas, su contenido, el código que los trata y volver a procesarlos; flujos, sus pasos y sus datos |
+| [Autorizaciones](docs/autorizaciones.md) | Qué comprueba un programa, qué propone `SU24`, qué le ha fallado a un usuario y qué roles lo dan |
+| [Formularios Adobe](docs/formularios.md) | Descargar y subir el diseño, y hacer un PDF de prueba con datos |
 | [Órdenes de transporte](docs/transportes.md) | Consultar, repartir, comprobar, mover y quitar objetos, ver registros, liberar y borrar; tareas de Jira |
 | [RAP y OData](docs/rap-odata.md) | Generar, publicar y probar servicios; mapa del objeto; métodos de los comportamientos; control de acceso de las vistas CDS |
 | [Fiori](docs/fiori.md) | Crear, editar, ver y desplegar aplicaciones Fiori y SAPUI5 |

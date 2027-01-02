@@ -5,6 +5,7 @@
 La vista *Análisis de errores*, en la barra de la izquierda o con `Ctrl+Mayús+X`, junta lo que sirve para saber qué ha fallado:
 
 - Lo que hace el IDE: los registros, los volcados y [ejecutar una función o un método](depurador.md#ejecutar-funciones-y-métodos).
+- Los [procesos de fondo, los IDoc y las llamadas RFC](integraciones.md).
 - Las [trazas de rendimiento](#trazas-de-rendimiento) y los [puntos de registro](depurador.md#puntos-de-registro).
 - Las transacciones de SAP, agrupadas: errores y registros (`ST22`, `SLG1`, `SM21`, `SU53`), SAP Gateway y servicios web, procesos parados o pendientes (`SM13`, `SM12`, `SM37`, colas RFC…) y trazas. Se abren en una pestaña, en el sistema del editor o en el que elijas.
 
@@ -25,7 +26,7 @@ Salen los tuyos de las últimas 24 horas. Se puede poner otro usuario o un aster
 
 ![Un error de SAP Gateway con su servicio, su contexto y la pila de llamadas](img/registro-gateway.png)
 
-Un error de Gateway enseña el servicio, el contexto y la pila, con enlaces al código cuando SAP los da. De un registro de `SLG1` se ve la cabecera; «Leer los mensajes» trae los textos.
+Un error de Gateway enseña el servicio, el contexto y la pila, con enlaces al código cuando SAP los da. En algunos sistemas SAP falla al dar el detalle: entonces se ve el resumen y el motivo. De un registro de `SLG1` se ve la cabecera; «Leer los mensajes» trae los textos.
 
 - Leer los mensajes de `SLG1` crea una clase temporal en `$TMP`, la ejecuta y la borra, así que pregunta antes y no funciona en los sistemas productivos. Allí, «Abrir SLG1».
 - La lista trae como mucho 50 entradas de cada origen y 200 de `SLG1`. Un `+` junto al número avisa de que hay más.
@@ -57,10 +58,12 @@ Debajo está el volcado completo por capítulos: variables, campos del sistema, 
 
 «Trazas de rendimiento», en la vista *Análisis de errores*, en la paleta o con `Ctrl+Alt+P`, hace lo mismo que `SAT` sin salir del IDE:
 
-1. «Medir…» deja preparada una medición: qué clase de proceso, de qué usuario y cuántas ejecuciones.
+1. «Medir…» deja preparada una medición: qué clase de proceso, qué se ejecuta en él, de qué usuario y cuántas ejecuciones.
 2. Ejecuta lo que quieras medir, en el IDE, en el navegador o en SAP GUI.
 3. Pulsa «Actualizar»: la traza aparece en la lista.
 
 Al abrirla se ve cuánto ha tardado en total, en ABAP y en base de datos, las llamadas con su tiempo propio y con lo que llaman, y los accesos a cada tabla. Las cabeceras ordenan y cada fila abre su línea.
+
+En «Solo esto» se escribe la transacción, el programa, la función o la dirección web, y `*` vale por cualquier texto: `/sap/bc/adt/oo/classrun/*` mide las clases que ejecutes con `F9`, y `/sap/opu/odata/*`, los servicios OData. Hace falta si mides tus propias peticiones web, porque AbapIDE también las hace y gastaría la medición en una suya.
 
 Una medición sin usar caduca en 24 horas y se puede cancelar. En los sistemas productivos se consultan las trazas, pero no se preparan ni se borran.

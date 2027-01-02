@@ -39,9 +39,33 @@ SAP no ofrece las ayudas de búsqueda por ADT, así que el IDE las guarda con un
 - **Clases de mensajes**: se crean con `Ctrl+N` y se abren como cualquier objeto. Permite añadir, cambiar, quitar y filtrar mensajes, y buscar dónde se usa cada uno. Valen desde que se guardan. Dos personas pueden cambiar a la vez mensajes distintos de la misma clase; si es el mismo, pregunta antes de pisarlo.
 - **Traducir mensajes**: «Traducir…» enseña cada mensaje junto a su texto en otro idioma, dice cuántos faltan y guarda todo a la vez con `Ctrl+S`. Una traducción se puede cambiar, pero no dejar vacía: SAP solo sabe borrar el mensaje en todos los idiomas.
 - **Textos largos**: el botón de cada mensaje abre su explicación con sus cuatro apartados: diagnóstico, respuesta del sistema, qué hay que hacer y qué hace el administrador. Las variables del mensaje se escriben `&V1&` a `&V4&`. El formato que ya tenga el texto se ve entre corchetes y se conserva. Se guarda con una clase temporal; no funciona en SAP BTP.
-- **Traducir elementos de texto**: SAP no lo permite por ADT. «Traducir en SAP» abre el objeto en `SE38` (programas y grupos de funciones) o `SE24` (clases), dentro del IDE o, si el sistema tiene SAP GUI configurado, donde elijas. Allí es *Pasar a → Traducción*. En SAP BTP no hay transacciones.
+- **Traducir elementos de texto**: «Traducir…» abre los [textos por idioma](#textos-por-idioma) del objeto, y allí «Incluir los elementos de texto…» añade los símbolos, los textos de selección y las cabeceras. Se traducen los que están activos. «Traducir en SAP» abre el objeto en `SE38` (programas y grupos de funciones) o `SE24` (clases), dentro del IDE o, si el sistema tiene SAP GUI configurado, donde elijas. Allí es *Pasar a → Traducción*. En SAP BTP no hay transacciones.
 
 ![Texto largo de un mensaje con su diagnóstico y lo que hay que hacer](img/mensaje-largo.png)
+
+## Copiar un objeto
+
+![Copiar una clase con otro nombre](img/copiar-objeto.png)
+
+«Copiar objeto…» con clic derecho en el explorador, o «Copiar el objeto con otro nombre…» en la paleta para el que está abierto. Sirve para clases, interfaces, programas, includes, módulos de función, vistas CDS y sus extensiones y controles de acceso, definiciones de servicio, tablas, estructuras, tipos de tabla, elementos de datos y dominios. También para los de SAP.
+
+- Eliges nombre, descripción y paquete; en una función, su grupo. En las vistas CDS antiguas, además, el nombre de la vista en la base de datos.
+- El nombre se cambia donde sale entero, también en comentarios. Una clase se copia con sus tipos locales y sus tests, y un programa con sus elementos de texto.
+- La copia queda guardada sin activar, para que la revises. No se copian traducciones, dynpros, menús ni variantes, ni un grupo de funciones entero.
+
+## Cambiar el nombre de un objeto
+
+![Lo que va a cambiar al ponerle otro nombre a una clase: el código de quien la usa, antes y después](img/renombrar-objeto.png)
+
+«Cambiar de nombre…» con clic derecho en el explorador, o «Cambiar el nombre del objeto…» en la paleta. Sirve para los objetos propios de los tipos que se pueden copiar, salvo tablas y módulos de función: el contenido de una tabla no se puede llevar a la nueva.
+
+SAP no sabe cambiarle el nombre a un objeto. El IDE crea uno nuevo con todo su código, cambia el nombre en los objetos que lo usan, lo activa todo y, si ya nadie usa el antiguo, lo borra. Antes enseña cada cambio, y no se hace nada hasta que lo confirmes.
+
+- Si algo falla, se para y dice cómo ha quedado. **El original solo se borra al final**, cuando todo está activo y sin usos.
+- No se cambian los nombres que se forman al ejecutar ni los guardados en tablas de configuración.
+- Las traducciones van con el objeto nuevo, también las de los elementos de texto, y quedan en su orden. Se copian con clases temporales en `$TMP`, que se borran. Si alguna no se puede copiar, dice cuántas faltan y en qué idioma, y eliges entre seguir sin ellas o parar antes de tocar nada más. En las vistas CDS y sus extensiones no se copian.
+- No se copian el historial de versiones ni las variantes de un programa, que se pierden. Si una transacción llama al programa, se avisa: hay que cambiarla en `SE93`.
+- Un programa con dynpros o menús no se puede cambiar desde aquí: hazlo en `SE38`.
 
 ## Borrar y cambiar de paquete
 
@@ -52,7 +76,15 @@ Con clic derecho en el explorador, o en la paleta para el objeto abierto. Solo s
 - **Borrar**: antes enseña qué otros objetos lo usan, qué contiene y en qué orden se registra, y hay que escribir el nombre para confirmarlo. **No se puede deshacer desde el IDE.** Un grupo de funciones se borra con sus módulos; un paquete, solo si está vacío. Si el objeto estaba abierto, se cierra su pestaña.
 - **Cambiar de paquete**: eliges el nuevo, confirmas y, si hace falta, la orden de transporte. Al acabar se comprueba en SAP que el objeto está donde debe. Un módulo de función va siempre con su grupo.
 
-Se hace objeto a objeto. SAP puede negarse, por ejemplo si otra persona lo está editando o si tu sistema no ofrece el cambio de paquete por ADT: se enseña su mensaje.
+### Varios objetos a la vez
+
+![Marcar varios objetos de un paquete para llevarlos a otro](img/varios-objetos.png)
+
+Con clic derecho en un paquete, «Cambiar varios objetos de paquete…» y «Borrar varios objetos…» dejan marcar los que quieras y filtrarlos por su nombre o su tipo. Salen los propios que están directamente en ese paquete.
+
+Antes de borrar se comprueba quién los usa y se enseña, y hay que escribir cuántos son. Se borran en orden: primero los que no usa ningún otro de la lista. Si alguno falla, se sigue con los demás y al final se dice cuáles no se han podido borrar o mover, y por qué.
+
+SAP puede negarse, por ejemplo si otra persona lo está editando o si tu sistema no ofrece el cambio de paquete por ADT: se enseña su mensaje.
 
 ## Textos por idioma
 
@@ -60,12 +92,17 @@ Se hace objeto a objeto. SAP puede negarse, por ejemplo si otra persona lo está
 
 «Textos por idioma» (botón derecho en el explorador, paleta, o el botón del formulario de dominios y elementos de datos) enseña la descripción del objeto y los textos del diccionario junto a su traducción, y dice cuántos faltan en cada idioma: etiquetas de los elementos de datos, valores fijos de los dominios y campos de tablas y estructuras con texto propio. La descripción vale además para vistas, tipos de tabla, ayudas de búsqueda, clases, interfaces, programas, grupos y módulos de función, clases de mensajes, transacciones y paquetes.
 
-**Traducir desde el IDE.** «Guardar traducción…» enseña antes qué va a cambiar y no toca nada hasta que lo confirmas. Hay dos caminos, y el IDE elige el que sirve:
+**Traducir desde el IDE.** «Guardar traducción…» enseña antes qué va a cambiar y en qué orden queda, y no toca nada hasta que lo confirmas. Sirve para todos los textos de la lista.
 
-- **Con la API oficial de SAP (XCO)**, en S/4HANA reciente: etiquetas de los elementos de datos y valores fijos de los dominios de un paquete que se transporta. La traducción queda en la orden que elijas.
-- **Con las herramientas de traducción de SAP**, las mismas que usa `SE63`: descripciones, campos con texto propio, objetos locales y sistemas sin XCO. La traducción **no se apunta en ninguna orden**: para llevarla a otro sistema hay que transportarla aparte, por ejemplo con `SLXT`.
+Si el objeto es de un paquete que se transporta, **la traducción queda en una orden**: la que ya tiene el objeto o, si no tiene ninguna, la que elijas. En la orden sale como una entrada `LANG` con el nombre del objeto, una por cada idioma, dentro de tu tarea; si no tienes ninguna en esa orden, se crea. Primero se apunta en la orden y después se escribe: si SAP no acepta la orden, no se traduce nada. Al terminar, el IDE comprueba que está en la orden y te avisa si no aparece. Las traducciones de objetos locales no van en ninguna orden.
+
+Se escribe con las herramientas de traducción de SAP, las mismas que usa `SE63`. Si el sistema no las tiene, se usa su API oficial (XCO), que solo admite las etiquetas de los elementos de datos y los valores fijos de los dominios.
 
 Para escribir, el IDE crea una clase temporal en `$TMP`, la ejecuta y la borra. Después vuelve a leer los textos y avisa si algo no ha quedado como se pidió, si ha cambiado otro texto o si la clase no se ha podido borrar. Un texto se puede cambiar, pero no dejar vacío. Si SAP tiene dos textos iguales y no se puede saber cuál es cuál, no se escribe ninguno.
+
+![Los textos de un programa en español y en inglés: su descripción, sus símbolos y el título de la lista](img/textos-traducir.png)
+
+Los **elementos de texto** de un programa, una clase o un grupo de funciones no se pueden consultar en otros idiomas, así que hay que pedirlos con «Incluir los elementos de texto…»: los lee una clase temporal. Después se traducen igual que los demás. Los textos de selección que salen del diccionario no aparecen: se traducen en su elemento de datos.
 
 **SAP BTP** no deja leer las tablas de textos, así que allí no está disponible.
 

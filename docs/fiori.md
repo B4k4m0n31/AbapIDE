@@ -6,6 +6,8 @@
 
 La vista Fiori tiene dos partes: tus **proyectos locales** y las aplicaciones que ya están **en SAP** (ejecutar, ver, descargar para editar, desplegar). Lo segundo necesita el servicio `/UI5/ABAP_REPOSITORY_SRV` activo.
 
+Al abrir una aplicación de SAP se ve su lista de ficheros, y cada uno se lee al pulsarlo. Si el sistema es antiguo y no los da así, se piden todos de una vez, y con una aplicación grande puede tardar minutos. Eso mismo pasa siempre al desplegar y al descargar para editar.
+
 Reproduce, con código propio, lo principal de las ocho herramientas del paquete «SAP Fiori Tools»:
 
 | Herramienta de SAP | Aquí |
@@ -57,6 +59,8 @@ En una página de resumen, cada tarjeta puede tener varias vistas para elegir en
 
 El comando «Diseñar una vista XML» la enseña como un árbol de controles. Los controles se arrastran desde la lista, se mueven dentro del árbol y se quitan, y sus propiedades se cambian a la derecha. Solo deja ponerlos donde SAPUI5 los admite. No dibuja la aplicación: para verla, deja abierta la vista previa, que se recarga con cada cambio.
 
+«Deshacer» quita los cambios hechos en el diseño. Si después cambias la vista en su código, ya no se pueden deshacer desde aquí.
+
 ## Adaptar una aplicación de SAP
 
 ![Cambios de una adaptación y lo que se puede añadir](img/adaptacion.png)
@@ -95,9 +99,27 @@ La vista previa ejecuta el proyecto y se recarga al guardar. No abre ningún pue
 - **Tamaño**: móvil, tableta o escritorio.
 - **Idioma** y **tema**, con los de contraste alto, y la escritura de derecha a izquierda.
 
+Si la aplicación usa direcciones de fuera de SAP y de SAPUI5, el IDE pregunta la primera vez si puede conectar con cada una. Solo se admiten lecturas por `https`. Si dices que no, vuelve a preguntar cuando abras otra vez la vista previa. [Por qué](seguridad.md).
+
 «Crear datos simulados» los escribe en ficheros del proyecto (`localService/…/data`), para poner los que quieras. Las acciones y funciones propias del servicio contestan que ha ido bien, pero no hacen nada.
 
 Los proyectos usan la estructura habitual (`webapp/manifest.json`), así que también se pueden abrir los creados con las herramientas de SAP.
+
+## Herramientas de desarrollador
+
+Con una aplicación en marcha, el botón «Herramientas de desarrollador» o `F12` abren las mismas que tiene Chrome, en su propia ventana. Valen para las aplicaciones ejecutadas desde SAP, para la vista previa de tus proyectos y para las demás páginas de SAP que se abren en el IDE. El botón y las teclas también las cierran.
+
+| Pestaña | Para qué |
+|---|---|
+| Consola | Mensajes y errores, y probar código en la página |
+| Red | Todas las llamadas, también las OData y los `$batch`: dirección, cabeceras, lo enviado, la respuesta y lo que tarda |
+| Aplicación | Cookies, almacenamiento local y de sesión, y caché |
+| Fuentes | Ver el código, poner puntos de ruptura y ejecutarlo paso a paso |
+
+- La pestaña de red solo apunta lo que pasa mientras están abiertas: para ver la carga desde el principio, ábrelas y pulsa «Recargar» en el IDE.
+- En la vista previa de un proyecto, la conexión con SAP la hace el IDE: se ven las llamadas de la aplicación, pero no las cookies de SAP. Al ejecutar la aplicación desde SAP se ven las dos cosas.
+- En una transacción, `F12` sigue siendo «Cancelar»: usa el botón o `Ctrl+Mayús+I`, que dentro de la página funciona siempre.
+- Las cookies y las cabeceras son las de tu sesión. No las compartas, tampoco en un fichero HAR.
 
 ## Pruebas
 
@@ -121,7 +143,9 @@ Con «Compilar antes de desplegar» se convierte el TypeScript, se quitan coment
 
 «Launchpad», dentro del proyecto, define cómo se abre la aplicación: objeto semántico, acción, título, icono, parámetros y el número que enseña el mosaico.
 
-- **Sistemas con diseñador del launchpad**: el IDE no crea el mosaico. Da los datos para copiar, abre el diseñador o el gestor de aplicaciones de SAP y, con «Comprobar en el sistema», dice si tu usuario ya la abre o si ese destino lleva a otra aplicación.
+- **Sistemas con diseñador del launchpad**: «Crear en el launchpad…» añade el mosaico y su asignación de destino a un catálogo propio que ya exista. Lo verán todos los usuarios que tengan ese catálogo. Los que ya estén no se cambian, y si algo falla no queda la mitad. No se apunta en una orden de transporte: si tiene que llegar a otros sistemas, asígnala en el diseñador. Los mosaicos que enseñan un número se crean sin él.
+- **A mano**: también da los datos para copiar y abre el diseñador o el gestor de aplicaciones de SAP. Los catálogos y los grupos se crean allí.
+- «Comprobar en el sistema» dice si tu usuario ya la abre o si ese destino lleva a otra aplicación.
 - **ABAP Cloud**: SAP crea la entrada al desplegar. Falta dar acceso con una aplicación IAM ([RAP y OData](rap-odata.md)).
 
 En los botones, tarjetas y filas que abren otra aplicación, «Elegir…» enseña los destinos que tu usuario tiene en el launchpad.

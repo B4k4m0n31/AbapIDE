@@ -6,7 +6,13 @@
 
 En las imágenes responde un programa que imita a Claude Code: los nombres de los modelos no son reales.
 
-Una consola para pedir a Claude que lea código y proponga cambios en el sistema. Se activa sistema por sistema en Ajustes → Clientes y sistemas; **viene quitada, y sin la marca no se puede usar**. Si se quita con una conversación abierta, se corta al momento.
+Una consola para pedir a Claude que lea código y proponga cambios en el sistema. Se activa sistema por sistema en Ajustes → Clientes y sistemas; **viene quitada, y sin la marca no se puede usar**. Si se quita con una conversación abierta, se corta al momento: el proceso de Claude se cierra, no sale ninguna petición más a SAP por su cuenta y lo que se estuviera leyendo ya no se envía. Lo enviado antes no se puede recuperar.
+
+**La casilla marcada permite usar Claude; sin marcar, lo impide.** Además:
+
+- **Vale para todo el SAP.** Si tienes el mismo servidor dado de alta varias veces, por ejemplo con otro mandante, basta con que una entrada no tenga la marca para que Claude no pueda usar ninguna: el código es común a todos los mandantes. El IDE las reconoce por el nombre del servidor, sin mirar el puerto, o por el mismo SID de SAP Logon dentro del mismo cliente. Dos entradas con nombres de servidor distintos y sin ese SID no las puede relacionar.
+- **Se quita sola** al cambiar el servidor o el mandante de un sistema. Si pasa a ser otro SAP, se borran también sus conversaciones guardadas.
+- **No sustituye a un control de la empresa:** quien usa el IDE puede volver a marcarla.
 
 - **Local y con tu suscripción.** Usa el Claude Code instalado en tu equipo. El IDE no le pasa ninguna clave de API y, si detecta una, otro proveedor o que la suscripción pasa a uso adicional de pago, cierra la conversación.
 - **Con los modelos de tu suscripción.** El IDE pregunta a Claude Code qué modelos tiene la cuenta, sin abrir una conversación, y muestra primero los actuales y aparte las versiones anteriores. Se elige en Ajustes → Claude Code o en la propia consola. Los que Claude Code marca como de pago aparte no se ofrecen.
@@ -22,4 +28,4 @@ Una consola para pedir a Claude que lea código y proponga cambios en el sistema
 - **Tablas, elementos de datos y dominios.** Puede crearlos y modificarlos, también con tu aprobación, y se activan junto con el código que los usa. De los dominios y elementos de datos el plan enseña una descripción legible en vez del XML. En lo que ya está activado el IDE solo deja añadir campos que no sean clave y cambiar textos, valores fijos y claves externas: rechaza quitar o mover campos y cambiar claves, tipos o longitudes, porque se podrían perder datos. Eso tendrás que hacerlo tú.
 - **El código sale de tu equipo.** Lo que Claude lee se envía a Anthropic: asegúrate de tener permiso del cliente.
 
-El IDE solo controla las conversaciones que se abren en él. No puede impedir que alguien use Claude Code por su cuenta, fuera del IDE, con sus propias credenciales de SAP.
+El IDE solo controla las conversaciones que se abren en él. No puede impedir que pegues código de un sistema sin marcar, o adjuntes un documento, en la consola de otro que sí lo esté. Tampoco que alguien use Claude Code por su cuenta, fuera del IDE, con sus propias credenciales de SAP.
